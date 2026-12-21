@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Flavors | flo</title>
+    <meta name="description"
+        content="Discover the flo hydration lineup. Crisp Lime Mint, pure Tender Coconut, and botanical flo Elixir — zero sugar, sweetened naturally with Stevia.">
+    <meta name="theme-color" content="#0a0e14">
+    <link rel="canonical" href="https://greatbharatbeverages.com/flavors.html">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://greatbharatbeverages.com/flavors.html">
+    <meta property="og:title" content="Our Flavors | flo">
+    <meta property="og:description"
+        content="Crisp Lime Mint (330ml), pure Tender Coconut, and botanical flo Elixir (500ml).">
+    <meta property="og:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our Flavors | flo">
+    <meta name="twitter:description"
+        content="Crisp Lime Mint (330ml), pure Tender Coconut, and botanical flo Elixir (500ml).">
+    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Style -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Page-Specific Styles -->
+    <style>
+        .flavors-hero {
+            padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
+            text-align: center;
+        }
+
+        .flavors-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        .flavors-hero > .container > p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .collection-heading {
+            text-align: left;
+            margin-bottom: 2rem;
+            font-size: 1.75rem;
+        }
+
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .flavor-card {
+            background-color: transparent;
+            perspective: 1000px;
+            min-height: 600px;
+            cursor: pointer;
+        }
+
+        .flavor-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+        }
+
+        .flavor-card:hover .flavor-card-inner,
+        .flavor-card.flipped .flavor-card-inner {
+            transform: rotateY(180deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .flavor-card:hover,
+        .flavor-card.flipped {
+            z-index: 10;
+        }
+
+        .flavor-card-front,
+        .flavor-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .flavor-card-back {
+            transform: rotateY(180deg);
+            background: rgba(10, 15, 20, 0.96);
+            text-align: left;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .flavor-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 110px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .flavor-glow-lime {
+            background: linear-gradient(to bottom, rgba(163, 230, 53, 0.12), transparent);
+        }
+
+        .flavor-glow-coconut {
+            background: linear-gradient(to bottom, rgba(56, 189, 248, 0.14), transparent);
+        }
+
+        .flavor-glow-elixir {
+            background: linear-gradient(to bottom, rgba(168, 85, 247, 0.16), transparent);
+        }
+
+        .flavor-image-container {
+            width: 190px;
+            max-width: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            position: relative;
+            z-index: 1;
+        }
+
+        .flavor-border-lime { border-color: rgba(163, 230, 53, 0.28); }
+        .flavor-border-coconut { border-color: rgba(56, 189, 248, 0.28); }
+        .flavor-border-elixir { border-color: rgba(168, 85, 247, 0.32); }
+
+        .flavor-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .flavor-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flavor-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flavor-card-back h3 {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .specs-list {
+            list-style: none;
+            padding: 0;
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 2;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+            padding-bottom: 0.25rem;
+        }
+
+        .specs-ingredients {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 0.75rem;
+        }
+
+        .flavor-card-back .btn-primary {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .accent-lime { color: var(--accent-secondary); }
+        .accent-coconut { color: var(--accent-coconut); }
+        .accent-elixir { color: var(--accent-elixir); }
+    </style>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" aria-label="Primary navigation">
+        <div class="logo"><a href="index.html">flo</a></div>
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#benefits">Benefits</a></li>
+            <li><a href="flavors.html" class="active">Flavors</a></li>
+            <li><a href="science.html">The Science</a></li>
+            <li><a href="index.html#ingredients">Ingredients</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="partner.html">Partner</a></li>
+            <li><a href="index.html#shop" class="btn-primary">Shop Now</a></li>
+        </ul>
+        <button type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-controls="primary-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main id="main-content">
+        <section class="flavors-hero">
+            <div class="container">
+                <h1 class="fade-in-up">Choose Your <span class="gradient-text">Flow</span></h1>
+                <p class="fade-in-up delay-1">Function-first hydration with zero sugar, zero calories, and real
+                    ingredients. Find the flavor that fits your rhythm.</p>
+
+                <!-- Core Collection -->
+                <h2 class="collection-heading fade-in-up delay-2">The Core Collection</h2>
+                <div class="flavor-grid fade-in-up delay-2">
+
+                    <!-- Flavor 1: Lime Mint -->
+                    <div class="flavor-card">
+                        <div class="flavor-card-inner">
+                            <div class="flavor-card-front">
+                                <div>
+                                    <div class="flavor-glow flavor-glow-lime" aria-hidden="true"></div>
+                                    <div class="flavor-image-container flavor-border-lime">
+                                        <img src="assets/flo-lime-mint.jpg" alt="flo Lime Mint 330ml can"
+                                            class="flavor-image" width="599" height="900" decoding="async">
+                                    </div>
+                                    <h3>Lime Mint</h3>
+                                    <p>Crisp, sharp, and natural. 3X faster hydration with added electrolytes in a 330ml can.</p>
+                                </div>
+                                <div><span class="reveal-badge">Tap or Hover for Specs</span></div>
+                            </div>
+                            <div class="flavor-card-back flavor-border-lime">
+                                <div>
+                                    <h3 class="accent-lime">Nutrition Facts</h3>
+                                    <ul class="specs-list">
+                                        <li><span>Can Size</span> <span>330ml</span></li>
+                                        <li><span>Calories / Sugars</span> <span>0 / 0g</span></li>
+                                        <li><span>Potassium</span> <span class="accent-lime">150mg</span></li>
+                                        <li><span>Magnesium &amp; Calcium</span> <span class="accent-lime">50mg</span></li>
+                                    </ul>
+                                    <p class="specs-ingredients"><strong>Ingredients:</strong> Filtered Water, Lime
+                                        Essence, Mint Extract, Stevia, Sodium, Potassium, Calcium, Magnesium.</p>
+                                </div>
+                                <a href="index.html#shop" class="btn-primary">Shop Lime Mint</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flavor 2: Tender Coconut -->
+                    <div class="flavor-card">
+                        <div class="flavor-card-inner">
+                            <div class="flavor-card-front">
+                                <div>
+                                    <div class="flavor-glow flavor-glow-coconut" aria-hidden="true"></div>
+                                    <div class="flavor-image-container flavor-border-coconut">
+                                        <img src="assets/flo-tender-coconut.jpg" alt="flo Tender Coconut can"
+                                            class="flavor-image" width="381" height="571" decoding="async">
+                                    </div>
+                                    <h3>Tender Coconut</h3>
+                                    <p>Zero sugar, all natural. Replenishes electrolytes and hydrates with no artificial ingredients.</p>
+                                </div>
+                                <div><span class="reveal-badge">Tap or Hover for Specs</span></div>
+                            </div>
+                            <div class="flavor-card-back flavor-border-coconut">
+                                <div>
+                                    <h3 class="accent-coconut">Nutrition Facts</h3>
+                                    <ul class="specs-list">
+                                        <li><span>Calories</span> <span>0</span></li>
+                                        <li><span>Total Sugars</span> <span>0g</span></li>
+                                        <li><span>Potassium</span> <span class="accent-coconut">200mg</span></li>
+                                        <li><span>Magnesium</span> <span class="accent-coconut">50mg</span></li>
+                                    </ul>
+                                    <p class="specs-ingredients"><strong>Ingredients:</strong> Filtered Water, Tender
+                                        Coconut Water Concentrate, Natural Coconut Extract, Stevia, Sea Salt, Potassium
+                                        Citrate.</p>
+                                </div>
+                                <a href="index.html#shop" class="btn-primary">Shop Tender Coconut</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flavor 3: flo Elixir -->
+                    <div class="flavor-card">
+                        <div class="flavor-card-inner">
+                            <div class="flavor-card-front">
+                                <div>
+                                    <div class="flavor-glow flavor-glow-elixir" aria-hidden="true"></div>
+                                    <div class="flavor-image-container flavor-border-elixir">
+                                        <img src="assets/flo-elixir.jpg"
+                                            alt="flo Elixir 500ml can — Tender Coconut, Pineapple and Butterfly Pea Flower"
+                                            class="flavor-image" width="682" height="1024" decoding="async">
+                                    </div>
+                                    <h3>flo Elixir</h3>
+                                    <p>Tender Coconut, Pineapple &amp; Butterfly Pea Flower. 500ml functional hydration with zero sugar and no caffeine.</p>
+                                </div>
+                                <div><span class="reveal-badge">Tap or Hover for Specs</span></div>
+                            </div>
+                            <div class="flavor-card-back flavor-border-elixir">
+                                <div>
+                                    <h3 class="accent-elixir">Nutrition Facts</h3>
+                                    <ul class="specs-list">
+                                        <li><span>Can Size</span> <span>500ml</span></li>
+                                        <li><span>Sugars / Caffeine</span> <span>0g / 0mg</span></li>
+                                        <li><span>Potassium</span> <span class="accent-elixir">200mg</span></li>
+                                        <li><span>Magnesium</span> <span class="accent-elixir">50mg</span></li>
+                                    </ul>
+                                    <p class="specs-ingredients"><strong>Ingredients:</strong> Filtered Water, Tender
+                                        Coconut Extract, Pineapple Extract, Butterfly Pea Flower Extract, Stevia,
+                                        Electrolytes.</p>
+                                </div>
+                                <a href="index.html#shop" class="btn-primary">Shop flo Elixir</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; max-width: 640px; margin: -1.5rem auto 0;">
+                    * Nutrition values shown above are indicative. Final lab-verified nutrition panels (and final Tender Coconut can size) will be published upon commercial release.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">flo</div>
+                <p>Function-first hydration for the modern flow state.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#benefits">Benefits</a></li>
+                    <li><a href="flavors.html">Flavors</a></li>
+                    <li><a href="science.html">The Science</a></li>
+                    <li><a href="index.html#ingredients">Ingredients</a></li>
+                    <li><a href="index.html#nutrition">Nutrition</a></li>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="partner.html">Partner with Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="index.html#shop">Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></li>
+                    <li><span class="footer-link-pending" aria-label="Instagram link coming soon">Instagram (Coming Soon)</span></li>
+                    <li><span class="footer-link-pending" aria-label="Facebook link coming soon">Facebook (Coming Soon)</span></li>
+                </ul>
+                <div class="footer-address">
+                    <p>10/1744, 1st Floor, Sowbhagya building,<br>Athani, Kakkanad, Ernakulam,<br>Kerala, India, 682030</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Great Bharat Beverages. All rights reserved. <a href="privacy.html">Privacy</a> &bullet; <a
+                    href="terms.html">Terms</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

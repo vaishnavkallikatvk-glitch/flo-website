@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | flo</title>
+    <meta name="description"
+        content="The story behind flo. Function-first hydration designed for the modern flow state.">
+    <meta name="theme-color" content="#0a0e14">
+    <link rel="canonical" href="https://greatbharatbeverages.com/story.html">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://greatbharatbeverages.com/story.html">
+    <meta property="og:title" content="Our Story | flo">
+    <meta property="og:description"
+        content="Function-first hydration designed for the modern flow state.">
+    <meta property="og:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our Story | flo">
+    <meta name="twitter:description"
+        content="Function-first hydration designed for the modern flow state.">
+    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: calc(var(--nav-height) + 4rem) 1.5rem 4rem;
+        }
+
+        .story-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        .story-highlight {
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+            font-family: var(--font-heading);
+            color: var(--accent-primary);
+            margin: 3rem 0;
+            padding-left: 2rem;
+            border-left: 4px solid var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        .fluid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.8;
+            mix-blend-mode: screen;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" aria-label="Primary navigation">
+        <div class="logo"><a href="index.html">flo</a></div>
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#benefits">Benefits</a></li>
+            <li><a href="flavors.html">Flavors</a></li>
+            <li><a href="science.html">The Science</a></li>
+            <li><a href="index.html#ingredients">Ingredients</a></li>
+            <li><a href="story.html" class="active">Our Story</a></li>
+            <li><a href="partner.html">Partner</a></li>
+            <li><a href="index.html#shop" class="btn-primary">Shop Now</a></li>
+        </ul>
+        <button type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-controls="primary-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main id="main-content" class="story-container">
+        <h1 class="section-title" style="text-align: left; margin-bottom: 2rem;">The flo <span
+                class="gradient-text">Story</span></h1>
+
+        <div class="story-content fade-in-up">
+            <p>It started with a simple realization: the hydration market was broken. We looked around and saw shelves
+                filled with "wellness" drinks that were really just dessert in a bottle — packed with sugar, artificial
+                neon colors, and empty calories.</p>
+
+            <p>We wanted something different. Something that respected the body's need for hydration without overloading
+                it with unnecessary additives.</p>
+
+            <div class="story-highlight">
+                "flo is built for people who want hydration and results — not dessert in a bottle."
+            </div>
+
+            <p>So, we built <strong>flo</strong>. A function-first health drink designed for daily consumption.
+                Specifically engineered to address everyday dehydration, flo strips away the noise.</p>
+
+            <p>It's clear, minimal, and naturally sweetened with <strong>Stevia</strong>. We chose a focused lineup of
+                <strong>Lime Mint</strong>, <strong>Tender Coconut</strong>, and <strong>flo Elixir</strong> because
+                hydration should feel clean and refreshing with a mild sweetness that never spikes your glucose levels.</p>
+
+            <p>But we didn't stop at just removing the bad stuff. We fortified flo with essential minerals to support
+                true electrolyte balance. Whether you're an athlete, a creative, or just someone trying to stay balanced
+                in a chaotic world, flo is your tool for finding your rhythm.</p>
+
+            <p>This is hydration for the modern flow state. Welcome to the new standard.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">flo</div>
+                <p>Function-first hydration for the modern flow state.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#benefits">Benefits</a></li>
+                    <li><a href="flavors.html">Flavors</a></li>
+                    <li><a href="science.html">The Science</a></li>
+                    <li><a href="index.html#ingredients">Ingredients</a></li>
+                    <li><a href="index.html#nutrition">Nutrition</a></li>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="partner.html">Partner with Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="index.html#shop">Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></li>
+                    <li><span class="footer-link-pending" aria-label="Instagram link coming soon">Instagram (Coming Soon)</span></li>
+                    <li><span class="footer-link-pending" aria-label="Facebook link coming soon">Facebook (Coming Soon)</span></li>
+                </ul>
+                <div class="footer-address">
+                    <p>10/1744, 1st Floor, Sowbhagya building,<br>Athani, Kakkanad, Ernakulam,<br>Kerala, India, 682030</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Great Bharat Beverages. All rights reserved. <a href="privacy.html">Privacy</a> &bullet; <a
+                    href="terms.html">Terms</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canvas = document.getElementById('fluidCanvas');
+        if (canvas && !prefersReducedMotion) {
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let targetAmplitudeMultiplier = 1;
+            let currentAmplitudeMultiplier = 1;
+            let animId = null;
+
+            window.addEventListener('scroll', () => {
+                targetAmplitudeMultiplier = 1 + (Math.min(window.scrollY, 1500) / 1500) * 1.5;
+            }, { passive: true });
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class FluidWave {
+                constructor(color, baseAmplitude, length, speed, yOffset) {
+                    this.color = color;
+                    this.baseAmplitude = baseAmplitude;
+                    this.length = length;
+                    this.speed = speed;
+                    this.yOffset = yOffset;
+                    this.phase = 0;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.moveTo(0, height);
+                    const dynamicAmplitude = this.baseAmplitude * currentAmplitudeMultiplier;
+                    const baselineY = height * this.yOffset - (currentAmplitudeMultiplier - 1) * 30;
+
+                    for (let x = 0; x <= width; x += 6) {
+                        const y = baselineY + Math.sin(x * this.length + this.phase) * dynamicAmplitude;
+                        ctx.lineTo(x, y);
+                    }
+
+                    ctx.lineTo(width, height);
+                    ctx.lineTo(0, height);
+                    ctx.closePath();
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+
+                    this.phase += this.speed;
+                }
+            }
+
+            const waves = [
+                new FluidWave('rgba(56, 189, 248, 0.1)', 40, 0.003, 0.008, 0.85),
+                new FluidWave('rgba(163, 230, 53, 0.15)', 30, 0.005, 0.012, 0.90),
+                new FluidWave('rgba(56, 189, 248, 0.25)', 50, 0.004, 0.015, 0.95)
+            ];
+
+            function animateFluid() {
+                if (document.hidden) {
+                    animId = null;
+                    return;
+                }
+                ctx.clearRect(0, 0, width, height);
+                currentAmplitudeMultiplier += (targetAmplitudeMultiplier - currentAmplitudeMultiplier) * 0.05;
+                waves.forEach(wave => wave.draw());
+                animId = requestAnimationFrame(animateFluid);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !animId) {
+                    animId = requestAnimationFrame(animateFluid);
+                }
+            });
+
+            animId = requestAnimationFrame(animateFluid);
+        }
+    </script>
+</body>
+
+</html>

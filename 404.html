@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | flo</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0e14">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .not-found {
+            min-height: calc(100vh - 220px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: calc(var(--nav-height) + 4rem) 1.5rem 4rem;
+        }
+
+        .not-found-code {
+            font-family: var(--font-heading);
+            font-size: clamp(4.5rem, 12vw, 8rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .not-found p {
+            color: var(--text-muted);
+            max-width: 480px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .not-found-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" aria-label="Primary navigation">
+        <div class="logo"><a href="/index.html">flo</a></div>
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/index.html#benefits">Benefits</a></li>
+            <li><a href="/flavors.html">Flavors</a></li>
+            <li><a href="/science.html">The Science</a></li>
+            <li><a href="/index.html#ingredients">Ingredients</a></li>
+            <li><a href="/story.html">Our Story</a></li>
+            <li><a href="/partner.html">Partner</a></li>
+            <li><a href="/index.html#shop" class="btn-primary">Shop Now</a></li>
+        </ul>
+        <button type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-controls="primary-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main id="main-content" class="not-found">
+        <div class="not-found-code gradient-text">404</div>
+        <h1>Lost Your <span class="gradient-text">Flow?</span></h1>
+        <p>The page you're looking for has moved or doesn't exist. Head back home or explore our flavors.</p>
+        <div class="not-found-actions">
+            <a href="/index.html" class="btn-primary">Back to Home</a>
+            <a href="/flavors.html" class="btn-secondary">Explore Flavors</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">flo</div>
+                <p>Function-first hydration for the modern flow state.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="/index.html#benefits">Benefits</a></li>
+                    <li><a href="/flavors.html">Flavors</a></li>
+                    <li><a href="/science.html">The Science</a></li>
+                    <li><a href="/index.html#ingredients">Ingredients</a></li>
+                    <li><a href="/index.html#nutrition">Nutrition</a></li>
+                    <li><a href="/story.html">Our Story</a></li>
+                    <li><a href="/partner.html">Partner with Us</a></li>
+                    <li><a href="/careers.html">Careers</a></li>
+                    <li><a href="/index.html#shop">Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></li>
+                    <li><span class="footer-link-pending" aria-label="Instagram link coming soon">Instagram (Coming Soon)</span></li>
+                    <li><span class="footer-link-pending" aria-label="Facebook link coming soon">Facebook (Coming Soon)</span></li>
+                </ul>
+                <div class="footer-address">
+                    <p>10/1744, 1st Floor, Sowbhagya building,<br>Athani, Kakkanad, Ernakulam,<br>Kerala, India, 682030</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Great Bharat Beverages. All rights reserved. <a href="/privacy.html">Privacy</a> &bullet; <a
+                    href="/terms.html">Terms</a></p>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

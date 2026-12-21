@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | flo</title>
+    <meta name="description" content="Join the flo team. Help us redefine hydration for the modern world.">
+    <meta name="theme-color" content="#0a0e14">
+    <link rel="canonical" href="https://greatbharatbeverages.com/careers.html">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://greatbharatbeverages.com/careers.html">
+    <meta property="og:title" content="Careers | flo">
+    <meta property="og:description" content="Join the flo team and help redefine functional hydration.">
+    <meta property="og:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Careers | flo">
+    <meta name="twitter:description" content="Join the flo team and help redefine functional hydration.">
+    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .careers-hero {
+            padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
+            text-align: center;
+        }
+
+        .careers-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .careers-hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .job-listings {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .job-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .job-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-info p {
+            color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 0;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            align-items: center;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-input {
+            flex: 2;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            padding: 0.5rem;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.75;
+        }
+
+        .location-select {
+            flex: 1;
+            background: rgba(10, 14, 20, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            padding: 0.6rem 1.2rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .location-select:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .location-select option {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border: 1px dashed var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .job-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .job-card .btn-secondary,
+            .job-card .btn-primary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 20px;
+                padding: 1.25rem;
+            }
+
+            .search-input {
+                width: 100%;
+                border-bottom: 1px solid var(--glass-border);
+                padding-bottom: 0.75rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .location-select,
+            .search-box .btn-primary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" aria-label="Primary navigation">
+        <div class="logo"><a href="index.html">flo</a></div>
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#benefits">Benefits</a></li>
+            <li><a href="flavors.html">Flavors</a></li>
+            <li><a href="science.html">The Science</a></li>
+            <li><a href="index.html#ingredients">Ingredients</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="partner.html">Partner</a></li>
+            <li><a href="index.html#shop" class="btn-primary">Shop Now</a></li>
+        </ul>
+        <button type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-controls="primary-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main id="main-content" class="container">
+        <!-- Hero -->
+        <section class="careers-hero fade-in-up">
+            <h1>Join the <span class="gradient-text">Flow</span></h1>
+            <p>We're building the future of functional hydration. We're looking for thinkers, creators, and doers who
+                believe in better.</p>
+        </section>
+
+        <!-- Values -->
+        <section class="values-grid">
+            <div class="glass-card">
+                <h3>Innovation First</h3>
+                <p>We don't follow trends. We set the standard for what healthy hydration should be.</p>
+            </div>
+            <div class="glass-card">
+                <h3>Transparency</h3>
+                <p>No hidden ingredients. No marketing fluff. Just pure, functional results.</p>
+            </div>
+            <div class="glass-card">
+                <h3>Balance</h3>
+                <p>We work hard, but we respect the flow. Wellness is at the core of our culture.</p>
+            </div>
+        </section>
+
+        <!-- Search & Filter -->
+        <section class="search-container fade-in-up delay-1" aria-label="Filter open positions">
+            <form class="search-box" id="jobSearchForm" role="search">
+                <label for="jobSearchInput" class="sr-only">Search job title or keyword</label>
+                <input type="search" id="jobSearchInput" placeholder="Search job title or keyword..." class="search-input">
+                <label for="locationFilter" class="sr-only">Filter by location</label>
+                <select id="locationFilter" class="location-select">
+                    <option value="">All Locations</option>
+                    <option value="kochi">Kochi, Kerala</option>
+                    <option value="thrissur">Thrissur, Kerala</option>
+                    <option value="trivandrum">Trivandrum, Kerala</option>
+                    <option value="calicut">Calicut, Kerala</option>
+                    <option value="remote">Remote</option>
+                </select>
+                <button type="submit" class="btn-primary">Find Job</button>
+            </form>
+        </section>
+
+        <!-- Open Positions -->
+        <section class="job-listings fade-in-up delay-2">
+            <h2 class="section-title">Open <span class="gradient-text">Positions</span></h2>
+
+            <div class="job-card featured">
+                <div class="job-info">
+                    <h3>Sales Representative</h3>
+                    <p>Thrissur, Kerala &bullet; Sales &amp; Distribution</p>
+                    <span class="badge">Urgent Hiring</span>
+                </div>
+                <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Sales%20Rep%20-%20Thrissur"
+                    class="btn-primary">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Brand Ambassador</h3>
+                    <p>Technopark, Trivandrum &bullet; Marketing</p>
+                </div>
+                <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Brand%20Ambassador"
+                    class="btn-secondary">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Operations Manager</h3>
+                    <p>Kakkanad, Kochi &bullet; Operations</p>
+                </div>
+                <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Operations%20Manager"
+                    class="btn-secondary">Apply Now</a>
+            </div>
+
+            <div id="noJobsMessage" class="empty-state" role="status" aria-live="polite">
+                <p>No open roles match your current search. Try clearing your filters or send us a general application below.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p>Don't see your role? We're always looking for talent.</p>
+                <a href="mailto:bharatbeveragesflo@gmail.com?subject=General%20Application"
+                    style="color: var(--accent-primary); margin-top: 0.75rem; display: inline-block; text-decoration: underline;">Email us your resume &rarr;</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">flo</div>
+                <p>Function-first hydration for the modern flow state.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#benefits">Benefits</a></li>
+                    <li><a href="flavors.html">Flavors</a></li>
+                    <li><a href="science.html">The Science</a></li>
+                    <li><a href="index.html#ingredients">Ingredients</a></li>
+                    <li><a href="index.html#nutrition">Nutrition</a></li>
+                    <li><a href="story.html">Our Story</a></li>
+                    <li><a href="partner.html">Partner with Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="index.html#shop">Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></li>
+                    <li><span class="footer-link-pending" aria-label="Instagram link coming soon">Instagram (Coming Soon)</span></li>
+                    <li><span class="footer-link-pending" aria-label="Facebook link coming soon">Facebook (Coming Soon)</span></li>
+                </ul>
+                <div class="footer-address">
+                    <p>10/1744, 1st Floor, Sowbhagya building,<br>Athani, Kakkanad, Ernakulam,<br>Kerala, India, 682030</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Great Bharat Beverages. All rights reserved. <a href="privacy.html">Privacy</a> &bullet; <a
+                    href="terms.html">Terms</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchForm = document.getElementById('jobSearchForm');
+            const searchInput = document.getElementById('jobSearchInput');
+            const locationSelect = document.getElementById('locationFilter');
+            const jobCards = document.querySelectorAll('.job-card');
+            const noJobsMessage = document.getElementById('noJobsMessage');
+
+            function filterJobs() {
+                const query = searchInput.value.toLowerCase().trim();
+                const location = locationSelect.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                jobCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const infoText = card.querySelector('.job-info p').textContent.toLowerCase();
+                    const matchesLocation = location === '' || infoText.includes(location);
+                    const matchesQuery = title.includes(query) || infoText.includes(query);
+
+                    if (matchesLocation && matchesQuery) {
+                        card.style.display = 'flex';
+                        visibleCount += 1;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                noJobsMessage.classList.toggle('visible', visibleCount === 0);
+            }
+
+            if (searchForm && searchInput && locationSelect) {
+                searchInput.addEventListener('input', filterJobs);
+                locationSelect.addEventListener('change', filterJobs);
+                searchForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    filterJobs();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
