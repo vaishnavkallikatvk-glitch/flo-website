@@ -76,6 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
             heroVideo.pause();
         }
         syncToggleLabel();
+        // Autoplay can start after this script runs, so follow the video's real state
+        heroVideo.addEventListener('play', syncToggleLabel);
+        heroVideo.addEventListener('pause', syncToggleLabel);
 
         videoToggle.addEventListener('click', () => {
             if (heroVideo.paused) {

@@ -444,7 +444,7 @@ ul {
 
 .benefits-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 2rem;
 }
 
@@ -655,6 +655,32 @@ ul {
     .bento-coconut-main,
     .bento-elixir-main {
         grid-row: span 2;
+    }
+}
+
+/* Tablets: widen the small cards so the text on the back fits */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .bento-stevia-lime,
+    .bento-stevia-elixir {
+        grid-column: span 2;
+    }
+
+    .bento-minerals-lime,
+    .bento-minerals-elixir {
+        grid-column: span 4;
+    }
+}
+
+/* Very small phones: more room for the text on the back */
+@media (max-width: 374px) {
+    .bento-grid-lime,
+    .bento-grid-coconut,
+    .bento-grid-elixir {
+        grid-auto-rows: 260px;
+    }
+
+    .bento-item-back {
+        padding: 1.25rem;
     }
 }
 
@@ -892,7 +918,7 @@ ul {
 
 .shop-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 2rem;
 }
 
@@ -969,7 +995,7 @@ ul {
 
 .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 2rem;
 }
 
@@ -1162,6 +1188,20 @@ footer {
 
     .hero {
         padding: calc(var(--nav-height) + 2rem) 5% 3rem;
+    }
+}
+
+/* Compact menu so every item stays on one line on small tablets */
+@media (min-width: 769px) and (max-width: 900px) {
+    .nav-links {
+        gap: 1rem;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .nav-links .btn-primary {
+        padding: 0.65rem 1.2rem;
+        font-size: 0.875rem;
     }
 }
 

@@ -63,7 +63,7 @@
 
         .flavor-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
             gap: 2rem;
             margin-bottom: 4rem;
         }
@@ -218,6 +218,19 @@
         .flavor-card-back .btn-primary {
             width: 100%;
             margin-top: 1rem;
+        }
+
+        /* Very small phones: keep the back of the card from being cut off */
+        @media (max-width: 374px) {
+            .flavors-hero {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+
+            .flavor-card-front,
+            .flavor-card-back {
+                padding: 1.25rem;
+            }
         }
 
         .accent-lime { color: var(--accent-secondary); }
