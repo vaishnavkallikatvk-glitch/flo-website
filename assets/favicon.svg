@@ -1,10 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="flo">
-  <defs>
-    <linearGradient id="floGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#bef264"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#0a0e14"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Outfit, Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="url(#floGrad)" letter-spacing="-1">flo</text>
+  <rect width="64" height="64" rx="15" fill="#c9f26b"/>
+  <g transform="translate(9 16.8) scale(.202)"><g fill="none" stroke="#0c3324" stroke-width="15.6"><path d="M23.1 151V48C23.1 20 38 7.8 56 7.8Q61 7.8 66.5 9M0 66.8H64M95.2 0V112C95.2 132 106 143 120 143Q123.5 143 126.8 142.4"/><ellipse cx="177.8" cy="102.3" rx="39.2" ry="41" stroke-width="14.8"/></g><circle cx="221.6" cy="56.5" r="6" fill="#0c3324"/></g>
 </svg>

@@ -77,7 +77,7 @@
 
     <!-- Navigation -->
     <nav class="glass-nav" aria-label="Primary navigation">
-        <div class="logo"><a href="index.html">flo</a></div>
+        <div class="logo"><a href="index.html" class="wordmark"><span class="wordmark-flo">flo</span> <span class="wordmark-tagline">Your Daily Hydration</span></a></div>
         <ul class="nav-links" id="primary-nav">
             <li><a href="index.html" class="active">Home</a></li>
             <li><a href="#benefits">Benefits</a></li>
@@ -98,26 +98,167 @@
         <!-- Hero Section -->
         <header class="hero" id="home">
             <div class="hero-content">
-                <h1 class="fade-in-up">Hydration &amp; <span class="gradient-text">Results.</span></h1>
-                <p class="fade-in-up delay-1">Function-first. Clear, naturally sweetened, and fortified with essential
+                <h1>Hydration &amp; <span class="gradient-text">Results.</span></h1>
+                <p>Function-first. Clear, naturally sweetened, and fortified with essential
                     minerals. Not dessert in a bottle.</p>
-                <div class="hero-actions fade-in-up delay-2">
+                <div class="hero-actions">
                     <a href="#shop" class="btn-primary">Shop flo</a>
                     <a href="science.html" class="btn-secondary">The Science</a>
                 </div>
             </div>
-            <div class="hero-visual fade-in">
-                <canvas id="lightningCanvas" class="lightning-layer" aria-hidden="true"></canvas>
-                <div class="flat-group">
-                    <img src="assets/flo-lime-mint.jpg" alt="flo Lime Mint 330ml can" class="hero-bottle"
-                        width="599" height="900" decoding="async" fetchpriority="high">
-                    <img src="assets/flo-tender-coconut.jpg" alt="flo Tender Coconut can" class="hero-bottle"
-                        width="381" height="571" decoding="async" fetchpriority="high">
-                    <img src="assets/flo-elixir.jpg" alt="flo Elixir 500ml can — Tender Coconut, Pineapple and Butterfly Pea Flower"
-                        class="hero-bottle" width="682" height="1024" decoding="async" fetchpriority="high">
-                </div>
+            <div class="hero-visual">
+                <canvas id="bubbleCanvas" class="bubble-layer" aria-hidden="true"></canvas>
+                <img src="assets/can-tender-coconut.webp" alt="flo Tender Coconut can" class="hero-can hero-can-coconut"
+                    width="190" height="488" decoding="sync">
+                <img src="assets/can-elixir.webp" alt="flo Elixir 500ml can" class="hero-can hero-can-elixir"
+                    width="297" height="807" decoding="sync">
+                <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can with a slice of lime"
+                    class="hero-can hero-can-lime" width="379" height="766" decoding="sync" fetchpriority="high">
             </div>
         </header>
+
+        <!-- Flavour Sections -->
+        <section class="flavours" id="ingredients" aria-label="Flavours and ingredients">
+            <article class="flavour flavour-lime" id="lime-mint" aria-labelledby="lime-mint-title">
+                <div class="container flavour-inner">
+                    <div class="flavour-visual">
+                        <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can with a slice of lime" class="flavour-can" width="379" height="766"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="flavour-copy">
+                        <h2>Lime Mint</h2>
+                        <p class="flavour-lead">A clean, zesty finish that wakes up the senses, with a cooling lift of mint.</p>
+                        <p class="flavour-facts">330ml can. Zero sugar. Caffeine-free.</p>
+                        <ul class="flavour-ingredients">
+                            <li>
+                                <img src="assets/lime-macro.png" alt="" width="640" height="640" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Lime essence</h3>
+                                    <p>Crisp citrus refreshment.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/mint-macro.png" alt="" width="640" height="640" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Mint</h3>
+                                    <p>Naturally cooling and subtle.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/stevia-macro.jpg" alt="" width="1024" height="768" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Stevia</h3>
+                                    <p>Plant-based sweetness, zero calories.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/minerals-macro.png" alt="" width="640" height="640" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Electrolytes</h3>
+                                    <p>Sodium, potassium, calcium and magnesium.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="flavour-actions">
+                            <a href="mailto:bharatbeveragesflo@gmail.com?subject=Order%20Inquiry%20-%20flo%20Lime%20Mint%20(330ml)"
+                                class="flavour-btn">Order Lime Mint</a>
+                            <a href="flavors.html" class="flavour-link">See nutrition and specs</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="flavour flavour-coconut flavour-flip" id="tender-coconut" aria-labelledby="tender-coconut-title">
+                <div class="container flavour-inner">
+                    <div class="flavour-visual">
+                        <img src="assets/can-tender-coconut.webp" alt="flo Tender Coconut can" class="flavour-can" width="190" height="488"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="flavour-copy">
+                        <h2>Tender Coconut</h2>
+                        <p class="flavour-lead">The smooth, hydrating taste of natural tender coconut, made for every day.</p>
+                        <p class="flavour-facts">Zero sugar. Caffeine-free. No artificial ingredients.</p>
+                        <ul class="flavour-ingredients">
+                            <li>
+                                <img src="assets/coconut-macro.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Tender coconut</h3>
+                                    <p>Made with tender coconut water concentrate.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/stevia-macro.jpg" alt="" width="1024" height="768" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Stevia</h3>
+                                    <p>Mild, plant-based sweetness.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/minerals-macro.png" alt="" width="640" height="640" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Electrolytes</h3>
+                                    <p>Helps replenish what daily activity takes out.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="flavour-actions">
+                            <a href="mailto:bharatbeveragesflo@gmail.com?subject=Order%20Inquiry%20-%20flo%20Tender%20Coconut"
+                                class="flavour-btn">Order Tender Coconut</a>
+                            <a href="flavors.html" class="flavour-link">See nutrition and specs</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="flavour flavour-elixir" id="elixir" aria-labelledby="elixir-title">
+                <div class="container flavour-inner">
+                    <div class="flavour-visual">
+                        <img src="assets/can-elixir.webp" alt="flo Elixir 500ml can" class="flavour-can" width="297" height="807"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="flavour-copy">
+                        <h2>flo Elixir</h2>
+                        <p class="flavour-lead">Tender coconut and bright pineapple, with butterfly pea flower. Best served chilled.</p>
+                        <p class="flavour-facts">500ml can. Zero sugar. Caffeine-free.</p>
+                        <ul class="flavour-ingredients">
+                            <li>
+                                <img src="assets/coconut-pineapple-macro.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Coconut and pineapple</h3>
+                                    <p>Smooth coconut with a tropical lift.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/butterfly-pea-macro.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Butterfly pea flower</h3>
+                                    <p>The botanical behind its violet character.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/stevia-macro.jpg" alt="" width="1024" height="768" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Stevia</h3>
+                                    <p>Clean sweetness without sugar.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="assets/minerals-macro.png" alt="" width="640" height="640" loading="lazy" decoding="async">
+                                <div>
+                                    <h3>Electrolytes</h3>
+                                    <p>Daily mineral replenishment.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="flavour-actions">
+                            <a href="mailto:bharatbeveragesflo@gmail.com?subject=Order%20Inquiry%20-%20flo%20Elixir%20(500ml)"
+                                class="flavour-btn">Order flo Elixir</a>
+                            <a href="flavors.html" class="flavour-link">See nutrition and specs</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
 
         <!-- Video Section -->
         <section class="video-showcase" aria-label="flo brand film">
@@ -128,7 +269,7 @@
                     Your browser does not support the video tag.
                 </video>
                 <div class="video-overlay">
-                    <h2>Experience the <span class="gradient-text">Flow</span></h2>
+                    <h2>Experience the flow</h2>
                 </div>
                 <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false">Pause Video</button>
             </div>
@@ -137,251 +278,22 @@
         <!-- Benefits Section -->
         <section class="benefits" id="benefits">
             <div class="container">
-                <h2 class="section-title">Minimal. <span class="gradient-text">Effective.</span></h2>
+                <h2 class="home-title">Minimal. Effective.</h2>
                 <div class="benefits-grid">
-                    <div class="benefit-card glass-card">
-                        <div class="icon" aria-hidden="true">💧</div>
-                        <h3>Everyday Hydration</h3>
+                    <div class="benefit">
+                        <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 18 14 27 14 39a18 18 0 0 0 36 0C50 27 40 18 32 6Z"/><path d="M23 40a9 9 0 0 0 8 9"/></svg>
+                        <h3>Everyday hydration</h3>
                         <p>Designed to address daily dehydration with essential minerals.</p>
                     </div>
-                    <div class="benefit-card glass-card">
-                        <div class="icon" aria-hidden="true">🌿</div>
-                        <h3>Natural Sweetness</h3>
+                    <div class="benefit">
+                        <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54C8 26 22 10 54 10c1 30-13 44-36 40"/><path d="M10 54c6-14 16-24 30-31"/><path d="M20 37l-1-10M29 29l11 1"/></svg>
+                        <h3>Natural sweetness</h3>
                         <p>Sweetened with Stevia. Zero calories, zero sugar, and no glucose spikes.</p>
                     </div>
-                    <div class="benefit-card glass-card">
-                        <div class="icon" aria-hidden="true">🥒</div>
-                        <h3>Clean Flavors</h3>
-                        <p>Crisp Lime Mint, pure Tender Coconut &amp; botanical flo Elixir. Refreshing, not heavy.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ingredients Section (Bento Grid) -->
-        <section class="ingredients bento-section" id="ingredients">
-            <div class="container">
-                <h2 class="section-title">Fortified <span class="gradient-text">Balance</span></h2>
-
-                <!-- Lime Mint Grid -->
-                <h3 class="bento-heading">Inside Lime Mint</h3>
-                <div class="bento-grid-lime">
-                    <div class="bento-item bento-lime-main fade-in-up">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/lime-macro.png" alt="Fresh lime slice" class="bento-bg"
-                                    width="640" height="640" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Lime Essence</h3>
-                                    <p>A clean, zesty finish that wakes up the senses.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-lime">Antioxidants</h3>
-                                <p>Cold-pressed from real fruit. Zero synthetic flavoring, delivering crisp botanical
-                                    refreshment with Vitamin C support.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-mint-main fade-in-up delay-1">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/mint-macro.png" alt="Fresh mint leaves" class="bento-bg"
-                                    width="640" height="640" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Mint Leaves</h3>
-                                    <p>Natural, subtle refreshment.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-lime">Digestive Support</h3>
-                                <p>Natural digestive aid. Organic mint provides a clean, cooling sensation without
-                                    artificial menthol.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-stevia-lime fade-in-up">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/stevia-macro.jpg" alt="Fresh green stevia leaves" class="bento-bg"
-                                    width="1024" height="768" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Stevia</h3>
-                                    <p>Zero-calorie sweetness.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-lime">Zero Sugar</h3>
-                                <p>100% natural plant-based sweetener derived from stevia leaves. Won't spike your
-                                    glycemic index or cause sugar crashes.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-minerals-lime fade-in-up delay-1">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/minerals-macro.png" alt="Essential electrolyte minerals" class="bento-bg"
-                                    width="640" height="640" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Electrolytes</h3>
-                                    <p>Sodium, Potassium, Calcium &amp; Magnesium.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-lime">Cellular Hydration</h3>
-                                <p>A balanced mineral blend designed to help replenish electrolytes lost through daily
-                                    activity and heat.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tender Coconut Grid -->
-                <h3 class="bento-heading">Inside Tender Coconut</h3>
-                <div class="bento-grid-coconut">
-                    <div class="bento-item bento-coconut-main fade-in-up">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/coconut-macro.jpg" alt="Fresh green tender coconuts" class="bento-bg"
-                                    width="1024" height="1024" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Coconut Essence</h3>
-                                    <p>Pure, hydrating taste from natural tender coconut.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-coconut">Natural Electrolytes</h3>
-                                <p>Infused with natural tender coconut water concentrate. Delivers highly bioavailable
-                                    potassium and smooth hydration natively.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-stevia-coconut fade-in-up delay-1">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/stevia-macro.jpg" alt="Fresh green stevia leaves" class="bento-bg"
-                                    width="1024" height="768" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Stevia</h3>
-                                    <p>Zero sugar, all natural sweetness.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-coconut">Zero Sugar</h3>
-                                <p>100% plant-based sweetness with no artificial ingredients. Smooth flavor profile with
-                                    zero calories and zero glycemic impact.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-minerals-coconut fade-in-up delay-2">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/minerals-macro.png" alt="Essential electrolyte minerals" class="bento-bg"
-                                    width="640" height="640" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Electrolytes</h3>
-                                    <p>Replenishes minerals &amp; hydrates deeply.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-coconut">Cellular Hydration</h3>
-                                <p>A precision blend of Potassium and Magnesium Citrate to replenish electrolytes and keep
-                                    your hydration balanced.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- flo Elixir Grid -->
-                <h3 class="bento-heading">Inside flo Elixir</h3>
-                <div class="bento-grid-elixir">
-                    <div class="bento-item bento-elixir-main fade-in-up">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/coconut-pineapple-macro.jpg"
-                                    alt="Fresh green tender coconut and ripe golden pineapple" class="bento-bg"
-                                    width="1024" height="1024" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Coconut &amp; Pineapple</h3>
-                                    <p>Crisp tender coconut paired with bright tropical pineapple.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-elixir">Functional Blend</h3>
-                                <p>A smooth 500ml functional hydration drink combining refreshing tender coconut water
-                                    with subtle pineapple lift and zero caffeine.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-butterfly-elixir fade-in-up delay-1">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/butterfly-pea-macro.jpg" alt="Butterfly pea flower" class="bento-bg"
-                                    width="1024" height="1024" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Butterfly Pea Flower</h3>
-                                    <p>Botanical antioxidants and signature violet hue.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-elixir">Antioxidants</h3>
-                                <p>Natural infusion from dried Aparajita petals, rich in anthocyanins for cellular
-                                    support and its signature botanical tint.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-stevia-elixir fade-in-up">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/stevia-macro.jpg" alt="Fresh green stevia leaves" class="bento-bg"
-                                    width="1024" height="768" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Zero Sugar</h3>
-                                    <p>Clean Stevia sweetness.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-elixir">No Crash</h3>
-                                <p>Zero sugar, zero caffeine, and clean botanical flavor engineered for sustained
-                                    hydration any time of day.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bento-item bento-minerals-elixir fade-in-up delay-1">
-                        <div class="bento-item-inner">
-                            <div class="bento-item-front">
-                                <img src="assets/minerals-macro.png" alt="Essential electrolyte minerals" class="bento-bg"
-                                    width="640" height="640" loading="lazy" decoding="async">
-                                <div class="bento-content">
-                                    <span class="reveal-badge">Tap or Hover to Reveal</span>
-                                    <h3>Electrolytes</h3>
-                                    <p>Daily mineral replenishment.</p>
-                                </div>
-                            </div>
-                            <div class="bento-item-back">
-                                <h3 class="bento-accent-elixir">Serve Chilled</h3>
-                                <p>Balanced essential electrolytes in a crisp 500ml can to restore fluids rapidly
-                                    without stimulants.</p>
-                            </div>
-                        </div>
+                    <div class="benefit">
+                        <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="18"/><path d="M32 14v36M16.4 23l31.2 18M47.6 23 16.4 41"/></svg>
+                        <h3>Clean flavors</h3>
+                        <p>Crisp Lime Mint, pure Tender Coconut and botanical flo Elixir. Refreshing, not heavy.</p>
                     </div>
                 </div>
             </div>
@@ -390,14 +302,16 @@
         <!-- Nutrition Section -->
         <section class="nutrition" id="nutrition">
             <div class="container">
-                <div class="nutrition-wrapper glass-card">
+                <div class="nutrition-wrapper">
                     <div class="nutrition-info">
-                        <h2 class="section-title">What's <span class="gradient-text">Inside</span></h2>
-                        <p>Everything you need. Nothing you don't.</p>
+                        <h2 class="home-title">What's inside</h2>
+                        <p class="nutrition-lead">Everything you need. Nothing you don't.</p>
                         <p class="nutrition-note">Indicative values for <strong>Lime Mint (330ml)</strong>; final lab-verified nutrition panels are coming soon.
-                            See specs per flavor on our <a href="flavors.html" style="color: var(--accent-primary); text-decoration: underline;">Flavors page</a>.</p>
+                            See specs per flavor on our <a href="flavors.html">Flavors page</a>.</p>
                         <a href="#shop" class="btn-primary">Shop Now</a>
                     </div>
+                    <img src="assets/can-lime-mint.webp" alt="" class="nutrition-can" width="379" height="766"
+                        loading="lazy" decoding="async">
                     <div class="nutrition-label">
                         <div class="hydration-fill-mask" aria-hidden="true">
                             <div class="hydration-fill"></div>
@@ -463,71 +377,57 @@
         <!-- Shop Section -->
         <section class="shop" id="shop">
             <div class="container">
-                <h2 class="section-title">Order <span class="gradient-text">flo</span></h2>
+                <h2 class="home-title">Order flo</h2>
                 <p class="shop-subtitle">Online store listings are launching soon. Reserve your cans or request a
                     trial pack directly from our team in Kochi.</p>
                 <div class="shop-grid">
-                    <article class="shop-card glass-card">
-                        <div>
-                            <div class="shop-card-media">
-                                <img src="assets/flo-lime-mint.jpg" alt="flo Lime Mint 330ml can"
-                                    width="599" height="900" loading="lazy" decoding="async">
-                            </div>
-                            <span class="shop-meta">330ml Can</span>
-                            <h3>Lime Mint</h3>
-                            <p>Crisp citrus and cooling mint with added Sodium, Potassium, Calcium, and Magnesium.</p>
-                        </div>
+                    <article class="shop-card flavour-lime">
+                        <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can with a slice of lime" class="shop-can" width="379" height="766"
+                            loading="lazy" decoding="async">
+                        <h3>Lime Mint</h3>
+                        <p class="shop-meta">330ml can</p>
+                        <p>Crisp citrus and cooling mint with added sodium, potassium, calcium and magnesium.</p>
                         <div class="shop-actions">
                             <a href="mailto:bharatbeveragesflo@gmail.com?subject=Order%20Inquiry%20-%20flo%20Lime%20Mint%20(330ml)"
-                                class="btn-primary">Order Lime Mint</a>
-                            <a href="flavors.html" class="btn-secondary">View Specs</a>
+                                class="flavour-btn">Order Lime Mint</a>
+                            <a href="flavors.html" class="flavour-link">View specs</a>
                         </div>
                     </article>
-
-                    <article class="shop-card glass-card">
-                        <div>
-                            <div class="shop-card-media">
-                                <img src="assets/flo-tender-coconut.jpg" alt="flo Tender Coconut can"
-                                    width="381" height="571" loading="lazy" decoding="async">
-                            </div>
-                            <span class="shop-meta shop-meta-coconut">Zero Sugar &bull; All Natural</span>
-                            <h3>Tender Coconut</h3>
-                            <p>Smooth, refreshing hydration with natural tender coconut water concentrate and electrolytes.</p>
-                        </div>
+                    <article class="shop-card flavour-coconut">
+                        <img src="assets/can-tender-coconut.webp" alt="flo Tender Coconut can" class="shop-can" width="190" height="488"
+                            loading="lazy" decoding="async">
+                        <h3>Tender Coconut</h3>
+                        <p class="shop-meta">Zero sugar, all natural</p>
+                        <p>Smooth, refreshing hydration with natural tender coconut water concentrate and electrolytes.</p>
                         <div class="shop-actions">
                             <a href="mailto:bharatbeveragesflo@gmail.com?subject=Order%20Inquiry%20-%20flo%20Tender%20Coconut"
-                                class="btn-primary">Order Tender Coconut</a>
-                            <a href="flavors.html" class="btn-secondary">View Specs</a>
+                                class="flavour-btn">Order Tender Coconut</a>
+                            <a href="flavors.html" class="flavour-link">View specs</a>
                         </div>
                     </article>
-
-                    <article class="shop-card glass-card">
-                        <div>
-                            <div class="shop-card-media">
-                                <img src="assets/flo-elixir.jpg" alt="flo Elixir 500ml can"
-                                    width="682" height="1024" loading="lazy" decoding="async">
-                            </div>
-                            <span class="shop-meta shop-meta-elixir">500ml Can</span>
-                            <h3>flo Elixir</h3>
-                            <p>Tender Coconut, Pineapple &amp; Butterfly Pea Flower. Zero sugar and caffeine-free.</p>
-                        </div>
+                    <article class="shop-card flavour-elixir">
+                        <img src="assets/can-elixir.webp" alt="flo Elixir 500ml can" class="shop-can" width="297" height="807"
+                            loading="lazy" decoding="async">
+                        <h3>flo Elixir</h3>
+                        <p class="shop-meta">500ml can</p>
+                        <p>Tender coconut, pineapple and butterfly pea flower. Zero sugar and caffeine-free.</p>
                         <div class="shop-actions">
                             <a href="mailto:bharatbeveragesflo@gmail.com?subject=Order%20Inquiry%20-%20flo%20Elixir%20(500ml)"
-                                class="btn-primary">Order flo Elixir</a>
-                            <a href="flavors.html" class="btn-secondary">View Specs</a>
+                                class="flavour-btn">Order flo Elixir</a>
+                            <a href="flavors.html" class="flavour-link">View specs</a>
                         </div>
                     </article>
                 </div>
-                <p class="shop-wholesale-note">Stocking a gym, cafe, or retail store? <a href="partner.html">Partner with us for wholesale orders &rarr;</a></p>
+                <p class="shop-wholesale-note">Stocking a gym, cafe, or retail store? <a href="partner.html">Partner with us for wholesale orders</a></p>
             </div>
         </section>
 
         <!-- FAQ Section -->
         <section class="faq" id="faq">
-            <div class="container">
-                <h2 class="section-title">Common <span class="gradient-text">Questions</span></h2>
+            <div class="container faq-layout">
+                <h2 class="home-title">Common questions</h2>
                 <div class="faq-wrapper">
-                    <div class="faq-item glass-card">
+                    <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-kids">
                             Is it safe for kids?
                             <span class="icon" aria-hidden="true">+</span>
@@ -537,7 +437,7 @@
                                 always recommend checking with your pediatrician.</p>
                         </div>
                     </div>
-                    <div class="faq-item glass-card">
+                    <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-caffeine">
                             How much caffeine is in it?
                             <span class="icon" aria-hidden="true">+</span>
@@ -548,7 +448,7 @@
                                 minerals at a cellular level. No crashes, no jitters.</p>
                         </div>
                     </div>
-                    <div class="faq-item glass-card">
+                    <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-sugar">
                             Is it really sugar-free?
                             <span class="icon" aria-hidden="true">+</span>
@@ -567,7 +467,7 @@
     <footer>
         <div class="container footer-content">
             <div class="footer-col">
-                <div class="footer-brand">flo</div>
+                <div class="footer-brand wordmark"><span class="wordmark-flo">flo</span> <span class="wordmark-tagline">Your Daily Hydration</span></div>
                 <p>Function-first hydration for the modern flow state.</p>
             </div>
             <div class="footer-col">

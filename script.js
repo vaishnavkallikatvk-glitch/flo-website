@@ -1,13 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Gracefully hide broken bento background images (CSP-safe replacement for inline onerror)
-    document.querySelectorAll('.bento-bg').forEach(img => {
-        img.addEventListener('error', () => {
-            img.style.display = 'none';
-        });
-    });
-
     // FAQ Accordion with aria-expanded support
     document.querySelectorAll('.faq-question').forEach(question => {
         question.addEventListener('click', () => {
@@ -17,8 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Touch & keyboard flip support for Bento and Flavor cards
-    document.querySelectorAll('.bento-item, .flavor-card').forEach(card => {
+    // Touch & keyboard flip support for Flavor cards
+    document.querySelectorAll('.flavor-card').forEach(card => {
         if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
         card.setAttribute('aria-expanded', 'false');
 
@@ -90,128 +83,76 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Procedural Lightning Canvas Engine (paused when hidden or reduced motion requested)
-    const canvas = document.getElementById('lightningCanvas');
+    // Rising bubbles behind the hero cans (paused off-screen, in hidden tabs and with reduced motion)
+    const canvas = document.getElementById('bubbleCanvas');
     if (canvas && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
         let width = 0;
         let height = 0;
-        let bolts = [];
+        let bubbles = [];
         let animId = null;
-        let strikeTimer = null;
+        let onScreen = true;
 
-        function resize() {
-            width = canvas.parentElement.clientWidth * 1.5;
-            height = canvas.parentElement.clientHeight * 1.5;
-            canvas.width = width;
-            canvas.height = height;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Bolt {
-            constructor(startX, startY, endY, branchProbability, thickness) {
-                this.path = [{ x: startX, y: startY }];
-                this.thickness = thickness;
-                this.alpha = 1.0;
-                this.branches = [];
-
-                let currentX = startX;
-                let currentY = startY;
-
-                while (currentY < endY) {
-                    currentY += Math.random() * 25 + 10;
-                    currentX -= Math.random() * 35 + 5;
-                    this.path.push({ x: currentX, y: currentY });
-
-                    if (Math.random() < branchProbability && thickness > 1) {
-                        const branchEndY = currentY + (endY - currentY) * (Math.random() * 0.6 + 0.2);
-                        this.branches.push(new Bolt(currentX, currentY, branchEndY, branchProbability * 0.4, thickness - 0.8));
-                    }
-                }
-            }
-
-            draw() {
-                if (this.alpha <= 0) return;
-
-                ctx.beginPath();
-                ctx.moveTo(this.path[0].x, this.path[0].y);
-                for (let i = 1; i < this.path.length; i++) {
-                    ctx.lineTo(this.path[i].x, this.path[i].y);
-                }
-
-                ctx.strokeStyle = `rgba(220, 245, 255, ${this.alpha})`;
-                ctx.lineWidth = this.thickness;
-                ctx.lineJoin = 'miter';
-                ctx.shadowBlur = this.thickness * 4;
-                ctx.shadowColor = `rgba(100, 200, 255, ${this.alpha})`;
-                ctx.stroke();
-
-                this.branches.forEach(branch => {
-                    branch.alpha = this.alpha;
-                    branch.draw();
-                });
-
-                this.alpha -= 0.08;
-            }
-        }
-
-        function animateLightning() {
-            if (document.hidden) {
-                animId = null;
-                return;
-            }
-
-            if (bolts.length === 0) {
-                ctx.clearRect(0, 0, width, height);
-                animId = null;
-                return;
-            }
-
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.fillRect(0, 0, width, height);
-            ctx.globalCompositeOperation = 'source-over';
-
-            for (let i = bolts.length - 1; i >= 0; i--) {
-                bolts[i].draw();
-                if (bolts[i].alpha <= 0) {
-                    bolts.splice(i, 1);
-                }
-            }
-
-            animId = requestAnimationFrame(animateLightning);
-        }
-
-        function scheduleStrike(delay) {
-            clearTimeout(strikeTimer);
-            strikeTimer = setTimeout(() => {
-                if (!document.hidden && width > 0 && height > 0) {
-                    const numBolts = Math.floor(Math.random() * 3) + 1;
-                    for (let i = 0; i < numBolts; i++) {
-                        const startX = width * (0.6 + Math.random() * 0.4);
-                        bolts.push(new Bolt(startX, 0, height, 0.15, 3));
-                    }
-                    if (!animId) {
-                        animId = requestAnimationFrame(animateLightning);
-                    }
-                }
-                scheduleStrike(Math.random() * 6000 + 2500);
-            }, delay);
-        }
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                if (animId) {
-                    cancelAnimationFrame(animId);
-                    animId = null;
-                }
-            } else if (bolts.length > 0 && !animId) {
-                animId = requestAnimationFrame(animateLightning);
-            }
+        const makeBubble = (y) => ({
+            x: 18 + Math.random() * (width - 36), // keep whole bubbles inside the canvas
+            y,
+            r: 1.5 + Math.random() ** 3 * 11,
+            sway: Math.random() * Math.PI * 2
         });
 
-        scheduleStrike(1500);
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            bubbles = Array.from({ length: Math.round(width / 14) }, () => makeBubble(Math.random() * height));
+        };
+
+        const animate = () => {
+            animId = null;
+            if (document.hidden || !onScreen) return;
+            ctx.clearRect(0, 0, width, height);
+            bubbles.forEach((b, i) => {
+                b.y -= 0.25 + b.r * 0.07;
+                b.sway += 0.02;
+                if (b.y < -b.r) {
+                    b = bubbles[i] = makeBubble(height + 12);
+                }
+                const x = b.x + Math.sin(b.sway) * 4;
+                // Fade in at the bottom and out near the top
+                const fade = Math.max(0, Math.min(1, b.y / (height * 0.3), (height - b.y) / (height * 0.15)));
+                ctx.beginPath();
+                ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(190, 242, 220, ${0.1 * fade})`;
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = `rgba(215, 255, 240, ${0.45 * fade})`;
+                ctx.stroke();
+                if (b.r > 4) {
+                    ctx.beginPath();
+                    ctx.arc(x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.18, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${0.8 * fade})`;
+                    ctx.fill();
+                }
+            });
+            animId = requestAnimationFrame(animate);
+        };
+        const start = () => {
+            if (!animId) animId = requestAnimationFrame(animate);
+        };
+
+        window.addEventListener('resize', resize);
+        document.addEventListener('visibilitychange', start);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                onScreen = entry.isIntersecting;
+                start();
+            }).observe(canvas);
+        }
+        resize();
+        start();
     }
 
     // Hydration Fill Mouse Hover Tracking

@@ -50,7 +50,7 @@ Remove any conflicting `A` or `AAAA` parking records on `@`. After DNS propagate
 
 ### B. External Store Links (`index.html` `#shop`)
 When your Amazon, Blinkit, Swiggy Instamart, or storefront listings go live:
-- Replace the `mailto:bharatbeveragesflo@gmail.com?...` `href` on the three **Order ...** buttons inside `<section class="shop" id="shop">` in `index.html` with the live product URLs (and update the subtitle above the cards).
+- Replace the `mailto:bharatbeveragesflo@gmail.com?...` `href` on the six **Order ...** buttons in `index.html` (three in the flavour sections, three inside `<section class="shop" id="shop">`) with the live product URLs (and update the subtitle above the cards).
 
 ### C. Cookie-Free Analytics (Cloudflare Web Analytics)
 1. Go to Cloudflare Dashboard → **Web Analytics** → **Add a site** → `greatbharatbeverages.com`.
@@ -59,7 +59,7 @@ When your Amazon, Blinkit, Swiggy Instamart, or storefront listings go live:
 
 ### D. Post-Launch Content Swaps
 - **Social Links:** Replace `<span class="footer-link-pending">Instagram (Coming Soon)</span>` and `Facebook (Coming Soon)` across the HTML files (including `404.html`) once your handles are live.
-- **Lime Mint Packaging Photo:** Replace `assets/flo-lime-mint.jpg` when your designer delivers the corrected artwork (fixing `"RELINISH"` → `"REPLENISH"`).
+- **Lime Mint Packaging Photo:** Replace `assets/flo-lime-mint.jpg` and its transparent cut-out `assets/can-lime-mint.webp` (used across the homepage) when your designer delivers the corrected artwork (fixing `"RELINISH"` → `"REPLENISH"`).
 - **Nutrition Facts & Tender Coconut Size:** Update the indicative values in `index.html` (`#nutrition`) and `flavors.html` with final lab-verified panels, and add Tender Coconut's `ml` size.
 - **Customer Reviews:** When you have verified customer quotes, re-add the `.reviews` section in `index.html` (its CSS styles are already preserved in `style.css`).
 - **Search Console:** Submit `https://greatbharatbeverages.com/sitemap.xml` in Google Search Console after HTTPS is active.
