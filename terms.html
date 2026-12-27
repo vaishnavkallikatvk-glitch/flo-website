@@ -29,6 +29,14 @@
     <!-- Core CSS -->
     <link rel="stylesheet" href="style.css">
     <style>
+        body {
+            background: #f1fbf3;
+        }
+
+        .legal-container {
+            color: #0c3324;
+        }
+
         .legal-container {
             max-width: 800px;
             margin: 0 auto;
@@ -41,25 +49,27 @@
         }
 
         .legal-header h1 {
-            font-size: clamp(2.25rem, 5vw, 3rem);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
             margin-bottom: 0.5rem;
         }
 
         .legal-header p {
-            color: var(--text-muted);
+            color: #3f5f52;
             font-size: 0.9rem;
         }
 
         .legal-content h2 {
             font-size: 1.5rem;
-            color: var(--accent-primary);
+            color: #0c3324;
             margin: 2.5rem 0 1rem;
         }
 
         .legal-content p,
         .legal-content li {
             font-size: 1.05rem;
-            color: var(--text-main);
+            color: inherit;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
@@ -71,7 +81,7 @@
         }
 
         .legal-content a {
-            color: var(--accent-secondary);
+            color: #0f5f59;
             text-decoration: underline;
         }
     </style>
@@ -99,9 +109,9 @@
         </button>
     </nav>
 
-    <main id="main-content" class="legal-container fade-in-up">
+    <main id="main-content" class="legal-container">
         <div class="legal-header">
-            <h1>Terms of <span class="gradient-text">Service</span></h1>
+            <h1>Terms of service</h1>
             <p>Last Updated: December 21, 2026</p>
         </div>
 

@@ -36,124 +36,114 @@
     <!-- Core CSS -->
     <link rel="stylesheet" href="style.css">
     <style>
-        .partner-hero {
-            padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
-            text-align: center;
+        .partner-hero .hero-visual {
+            width: 100%;
+            max-width: 500px;
+            justify-self: center;
         }
 
-        .partner-hero h1 {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            margin-bottom: 1.5rem;
+        .inquiry {
+            background: #0f5f59;
+            color: #fff;
+            padding: clamp(4rem, 8vw, 7rem) 0;
         }
 
-        .partner-hero p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
+        .inquiry-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            gap: 2.5rem clamp(2rem, 6vw, 6rem);
+            align-items: start;
+        }
+
+        .inquiry .page-lead + p {
+            margin-top: 1.25rem;
+        }
+
+        .inquiry a {
+            text-decoration: underline;
+            text-underline-offset: 4px;
         }
 
         .form-container {
-            max-width: 600px;
-            margin: 0 auto 6rem;
-            padding: 3rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            width: 100%;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
+            background: #fff;
+            color: #0c3324;
+            border-radius: 28px;
+            padding: clamp(1.5rem, 4vw, 2.75rem);
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
-            text-align: left;
+            margin-bottom: 1.25rem;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
         }
 
         .form-input,
         .form-select,
         .form-textarea {
             width: 100%;
-            padding: 1rem;
-            border-radius: 8px;
-            border: 1px solid var(--glass-border);
-            background: rgba(0, 0, 0, 0.35);
-            color: #fff;
-            outline: none;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid #7f9a8e;
+            border-radius: 12px;
+            background: #fff;
+            color: #0c3324;
             font-family: var(--font-body);
             font-size: 1rem;
-            transition: border-color 0.3s ease;
         }
 
-        .form-select option {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #5f776c;
         }
 
         .form-input:focus,
         .form-select:focus,
         .form-textarea:focus {
-            border-color: var(--accent-primary);
+            outline: 3px solid #34d399;
+            outline-offset: 0;
+            border-color: #0f766e;
         }
 
         .form-textarea {
             resize: vertical;
             min-height: 120px;
+            display: block;
         }
 
         .form-actions {
-            display: flex;
-            flex-direction: column;
+            display: grid;
             gap: 0.75rem;
+            margin-top: 1.75rem;
+        }
+
+        .form-hint {
+            font-size: 0.9rem;
+            margin-top: 1rem;
         }
 
         .form-status {
+            display: none;
             margin-top: 1.25rem;
             padding: 0.9rem 1rem;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            background: rgba(52, 211, 153, 0.12);
-            color: var(--text-main);
-            display: none;
+            border-radius: 12px;
+            background: #d9f7e5;
         }
 
         .form-status.error {
-            border-color: rgba(248, 113, 113, 0.45);
-            background: rgba(248, 113, 113, 0.12);
+            background: #fde2e0;
+            color: #7a1710;
         }
 
         .form-status.visible {
             display: block;
         }
 
-        .benefits-mini {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-            text-align: center;
-        }
-
-        .benefit-item .icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .benefit-item p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
         @media (max-width: 768px) {
-            .form-container {
-                padding: 1.5rem;
+            .inquiry-inner {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
@@ -181,38 +171,56 @@
         </button>
     </nav>
 
-    <main id="main-content" class="container">
-        <!-- Hero -->
-        <section class="partner-hero fade-in-up">
-            <h1>Grow with <span class="gradient-text">flo</span></h1>
-            <p>Bring the future of hydration to your customers. We partner with gyms, cafes, retail stores, and
-                distributors who value quality.</p>
+    <main id="main-content" class="page-light">
+        <section class="page-hero flavour-lime">
+            <div class="container page-hero-inner partner-hero">
+                <div>
+                    <h1 class="page-title">Grow with flo</h1>
+                    <p class="page-lead">Bring the future of hydration to your customers. We partner with gyms, cafes,
+                        retail stores, and distributors who value quality.</p>
+                    <a href="#partnerForm" class="flavour-btn">Send an inquiry</a>
+                </div>
+                <div class="hero-visual">
+                    <img src="assets/can-tender-coconut.webp" alt="flo Tender Coconut can" class="hero-can hero-can-coconut"
+                        width="190" height="488" decoding="sync">
+                    <img src="assets/can-elixir.webp" alt="flo Elixir 500ml can" class="hero-can hero-can-elixir"
+                        width="297" height="807" decoding="sync">
+                    <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can with a slice of lime"
+                        class="hero-can hero-can-lime" width="379" height="766" decoding="sync">
+                </div>
+            </div>
         </section>
 
-        <!-- Mini Benefits -->
-        <section class="benefits-mini fade-in-up delay-1">
-            <div class="benefit-item">
-                <div class="icon" aria-hidden="true">📈</div>
-                <h3>High Demand</h3>
-                <p>Fast-growing functional hydration market.</p>
-            </div>
-            <div class="benefit-item">
-                <div class="icon" aria-hidden="true">🤝</div>
-                <h3>Full Support</h3>
-                <p>Marketing materials and sales training.</p>
-            </div>
-            <div class="benefit-item">
-                <div class="icon" aria-hidden="true">🚛</div>
-                <h3>Easy Logistics</h3>
-                <p>Streamlined ordering and delivery.</p>
+        <section class="container page-section">
+            <h2 class="home-title">Why partner with us</h2>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h48M14 54V38M28 54V30M42 54V20"/><path d="M12 24 26 14l10 5L54 7M44 7h10v10"/></svg>
+                    <h3>High demand</h3>
+                    <p>Fast-growing functional hydration market.</p>
+                </div>
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44v30H32L20 55V44H10Z"/><path d="M20 25h24M20 33h15"/></svg>
+                    <h3>Full support</h3>
+                    <p>Marketing materials and sales training.</p>
+                </div>
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 16h33v30H5ZM38 26h11l10 10v10H38"/><circle cx="17" cy="48" r="6" fill="#f1fbf3"/><circle cx="47" cy="48" r="6" fill="#f1fbf3"/></svg>
+                    <h3>Easy logistics</h3>
+                    <p>Streamlined ordering and delivery.</p>
+                </div>
             </div>
         </section>
 
         <!-- Partner Form (add a Formspree/API endpoint URL in data-endpoint to enable direct POST submission) -->
-        <section class="fade-in-up delay-2">
-            <form class="form-container" id="partnerForm" data-endpoint="">
-                <h2 style="text-align: center; margin-bottom: 2rem;">Partner Inquiry</h2>
-
+        <section class="inquiry">
+            <div class="container inquiry-inner">
+                <div>
+                    <h2 class="home-title">Partner inquiry</h2>
+                    <p class="page-lead">Tell us about your business and we'll take it from there.</p>
+                    <p>Prefer email? Write to <a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></p>
+                </div>
+                <form class="form-container" id="partnerForm" data-endpoint="">
                 <div class="form-group">
                     <label for="businessName">Business Name</label>
                     <input type="text" id="businessName" name="businessName" class="form-input" required
@@ -257,16 +265,16 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.05rem;">Send Inquiry</button>
-                    <button type="button" id="copyInquiryBtn" class="btn-secondary" style="width: 100%;">Copy Details to Clipboard</button>
+                    <button type="submit" class="flavour-btn">Send Inquiry</button>
+                    <button type="button" id="copyInquiryBtn" class="btn-outline">Copy Details to Clipboard</button>
                 </div>
 
-                <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
-                    Opens a pre-filled email draft to <a href="mailto:bharatbeveragesflo@gmail.com" style="color: var(--accent-primary); text-decoration: underline;">bharatbeveragesflo@gmail.com</a>, or copy the details above.
-                </p>
+                <p class="form-hint">Send Inquiry opens a pre-filled email draft in your email app. You can also copy
+                    the details and send them yourself.</p>
 
                 <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-            </form>
+                </form>
+            </div>
         </section>
     </main>
 

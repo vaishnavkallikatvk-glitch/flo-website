@@ -36,46 +36,119 @@
     <!-- Core CSS -->
     <link rel="stylesheet" href="style.css">
     <style>
-        .story-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: calc(var(--nav-height) + 4rem) 1.5rem 4rem;
+        .story-hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            min-height: min(92vh, 780px);
+            padding: calc(var(--nav-height) + 3rem) 0 3rem;
+            background: #060908;
+            color: #fff;
         }
 
-        .story-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            color: var(--text-main);
-            line-height: 1.8;
-        }
-
-        .story-highlight {
-            font-size: clamp(1.35rem, 3vw, 1.8rem);
-            font-family: var(--font-heading);
-            color: var(--accent-primary);
-            margin: 3rem 0;
-            padding-left: 2rem;
-            border-left: 4px solid var(--accent-secondary);
-            font-weight: 700;
-        }
-
-        .fluid-bg {
-            position: fixed;
+        .story-hero img {
+            position: absolute;
             top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.8;
-            mix-blend-mode: screen;
+            right: 0;
+            width: 68%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+            mask-image: linear-gradient(to right, transparent, #000 38%);
+        }
+
+        .story-hero .container {
+            position: relative;
+            width: 100%;
+        }
+
+        .story-hero .page-title {
+            max-width: 5em;
+        }
+
+        .story-hero .page-lead {
+            max-width: 18em;
+        }
+
+        .story-text {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem clamp(2rem, 6vw, 6rem);
+            padding-top: clamp(4rem, 8vw, 7rem);
+            padding-bottom: clamp(4rem, 8vw, 7rem);
+        }
+
+        .story-text p {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            line-height: 1.5;
+        }
+
+        .story-quote {
+            background: #c9f26b;
+            padding: clamp(4rem, 9vw, 8rem) 0;
+        }
+
+        .story-quote p {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(2.1rem, 5.5vw, 4.5rem);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            max-width: 16em;
+        }
+
+        .story-made {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            gap: 2.5rem clamp(2rem, 6vw, 6rem);
+            align-items: center;
+            padding-top: clamp(4rem, 8vw, 7rem);
+            padding-bottom: clamp(4rem, 8vw, 7rem);
+        }
+
+        .story-made img {
+            width: 100%;
+            height: clamp(300px, 48vw, 600px);
+            object-fit: cover;
+            border-radius: 32px;
+        }
+
+        .story-body p {
+            font-size: 1.1rem;
+            line-height: 1.65;
+            margin-top: 1.25rem;
+        }
+
+        .story-end {
+            background: var(--ground);
+            color: var(--ink);
+            padding: clamp(4rem, 8vw, 7rem) 0;
+        }
+
+        @media (max-width: 768px) {
+            .story-hero {
+                align-items: flex-end;
+                min-height: 640px;
+            }
+
+            .story-hero img {
+                width: 100%;
+                height: 70%;
+                -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+                mask-image: linear-gradient(to bottom, #000 60%, transparent);
+            }
+
+            .story-text,
+            .story-made {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
     </style>
 </head>
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <canvas id="fluidCanvas" class="fluid-bg" aria-hidden="true"></canvas>
 
     <!-- Navigation -->
     <nav class="glass-nav" aria-label="Primary navigation">
@@ -96,35 +169,52 @@
         </button>
     </nav>
 
-    <main id="main-content" class="story-container">
-        <h1 class="section-title" style="text-align: left; margin-bottom: 2rem;">The flo <span
-                class="gradient-text">Story</span></h1>
+    <main id="main-content" class="page-light">
+        <section class="story-hero">
+            <img src="assets/butterfly-pea-macro.jpg" alt="Butterfly pea flower, one of the botanicals in flo Elixir"
+                width="1024" height="1024" decoding="sync">
+            <div class="container">
+                <h1 class="page-title">The flo story</h1>
+                <p class="page-lead">It started with a simple realization: the hydration market was broken.</p>
+            </div>
+        </section>
 
-        <div class="story-content fade-in-up">
-            <p>It started with a simple realization: the hydration market was broken. We looked around and saw shelves
-                filled with "wellness" drinks that were really just dessert in a bottle — packed with sugar, artificial
-                neon colors, and empty calories.</p>
-
+        <section class="container story-text">
+            <p>We looked around and saw shelves filled with "wellness" drinks that were really just dessert in a bottle,
+                packed with sugar, artificial neon colors, and empty calories.</p>
             <p>We wanted something different. Something that respected the body's need for hydration without overloading
                 it with unnecessary additives.</p>
+        </section>
 
-            <div class="story-highlight">
-                "flo is built for people who want hydration and results — not dessert in a bottle."
+        <section class="story-quote">
+            <div class="container">
+                <p>flo is built for people who want hydration and results, not dessert in a bottle.</p>
             </div>
+        </section>
 
-            <p>So, we built <strong>flo</strong>. A function-first health drink designed for daily consumption.
-                Specifically engineered to address everyday dehydration, flo strips away the noise.</p>
+        <section class="container story-made">
+            <img src="assets/stevia-macro.jpg" alt="Fresh stevia leaves on a wooden board" width="1024" height="768"
+                loading="lazy" decoding="async">
+            <div class="story-body">
+                <h2 class="home-title">So we built flo</h2>
+                <p>A function-first health drink designed for daily consumption. Specifically engineered to address
+                    everyday dehydration, flo strips away the noise.</p>
+                <p>It's clear, minimal, and naturally sweetened with Stevia. We chose a focused lineup of Lime Mint,
+                    Tender Coconut, and flo Elixir because hydration should feel clean and refreshing with a mild
+                    sweetness that never spikes your glucose levels.</p>
+                <p>But we didn't stop at just removing the bad stuff. We fortified flo with essential minerals to support
+                    true electrolyte balance. Whether you're an athlete, a creative, or just someone trying to stay
+                    balanced in a chaotic world, flo is your tool for finding your rhythm.</p>
+            </div>
+        </section>
 
-            <p>It's clear, minimal, and naturally sweetened with <strong>Stevia</strong>. We chose a focused lineup of
-                <strong>Lime Mint</strong>, <strong>Tender Coconut</strong>, and <strong>flo Elixir</strong> because
-                hydration should feel clean and refreshing with a mild sweetness that never spikes your glucose levels.</p>
-
-            <p>But we didn't stop at just removing the bad stuff. We fortified flo with essential minerals to support
-                true electrolyte balance. Whether you're an athlete, a creative, or just someone trying to stay balanced
-                in a chaotic world, flo is your tool for finding your rhythm.</p>
-
-            <p>This is hydration for the modern flow state. Welcome to the new standard.</p>
-        </div>
+        <section class="story-end flavour-coconut">
+            <div class="container">
+                <h2 class="home-title">Welcome to the new standard</h2>
+                <p class="page-lead">This is hydration for the modern flow state.</p>
+                <a href="flavors.html" class="flavour-btn">Meet the flavors</a>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -167,89 +257,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const canvas = document.getElementById('fluidCanvas');
-        if (canvas && !prefersReducedMotion) {
-            const ctx = canvas.getContext('2d');
-            let width = 0;
-            let height = 0;
-            let targetAmplitudeMultiplier = 1;
-            let currentAmplitudeMultiplier = 1;
-            let animId = null;
-
-            window.addEventListener('scroll', () => {
-                targetAmplitudeMultiplier = 1 + (Math.min(window.scrollY, 1500) / 1500) * 1.5;
-            }, { passive: true });
-
-            function resizeCanvas() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width * dpr;
-                canvas.height = height * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-
-            class FluidWave {
-                constructor(color, baseAmplitude, length, speed, yOffset) {
-                    this.color = color;
-                    this.baseAmplitude = baseAmplitude;
-                    this.length = length;
-                    this.speed = speed;
-                    this.yOffset = yOffset;
-                    this.phase = 0;
-                }
-
-                draw() {
-                    ctx.beginPath();
-                    ctx.moveTo(0, height);
-                    const dynamicAmplitude = this.baseAmplitude * currentAmplitudeMultiplier;
-                    const baselineY = height * this.yOffset - (currentAmplitudeMultiplier - 1) * 30;
-
-                    for (let x = 0; x <= width; x += 6) {
-                        const y = baselineY + Math.sin(x * this.length + this.phase) * dynamicAmplitude;
-                        ctx.lineTo(x, y);
-                    }
-
-                    ctx.lineTo(width, height);
-                    ctx.lineTo(0, height);
-                    ctx.closePath();
-                    ctx.fillStyle = this.color;
-                    ctx.fill();
-
-                    this.phase += this.speed;
-                }
-            }
-
-            const waves = [
-                new FluidWave('rgba(56, 189, 248, 0.1)', 40, 0.003, 0.008, 0.85),
-                new FluidWave('rgba(163, 230, 53, 0.15)', 30, 0.005, 0.012, 0.90),
-                new FluidWave('rgba(56, 189, 248, 0.25)', 50, 0.004, 0.015, 0.95)
-            ];
-
-            function animateFluid() {
-                if (document.hidden) {
-                    animId = null;
-                    return;
-                }
-                ctx.clearRect(0, 0, width, height);
-                currentAmplitudeMultiplier += (targetAmplitudeMultiplier - currentAmplitudeMultiplier) * 0.05;
-                waves.forEach(wave => wave.draw());
-                animId = requestAnimationFrame(animateFluid);
-            }
-
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && !animId) {
-                    animId = requestAnimationFrame(animateFluid);
-                }
-            });
-
-            animId = requestAnimationFrame(animateFluid);
-        }
-    </script>
 </body>
 
 </html>

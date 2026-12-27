@@ -114,19 +114,6 @@ ul {
     background-clip: text;
 }
 
-.reveal-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 0.2rem 0.65rem;
-    border-radius: 12px;
-    margin-bottom: 0.5rem;
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    color: var(--text-main);
-    background: rgba(10, 14, 20, 0.45);
-}
-
 /* Navigation */
 .glass-nav {
     position: fixed;
@@ -478,7 +465,30 @@ ul {
     color: var(--btn-ink);
     padding: 0.95rem 2rem;
     border-radius: 50px;
+    border: none;
+    display: inline-block;
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background: none;
+    color: inherit;
+    border: 2px solid currentColor;
+    border-radius: 50px;
+    padding: 0.8rem 2rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background: rgba(12, 51, 36, 0.08);
 }
 
 .flavour-btn:hover {
@@ -579,12 +589,6 @@ ul {
     letter-spacing: -0.02em;
 }
 
-.section-title {
-    text-align: center;
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin-bottom: 3.5rem;
-}
-
 .benefits-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
@@ -615,28 +619,51 @@ ul {
     max-width: 26em;
 }
 
-.glass-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    padding: 2.5rem;
-    border-radius: 20px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s ease, background-color 0.3s ease;
+/* Inner Pages */
+.page-light {
+    --btn: #0c3324;
+    --btn-ink: #e6fbae;
+    background: #f1fbf3;
+    color: #0c3324;
 }
 
-.glass-card:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.08);
+.page-hero {
+    background: var(--ground);
+    color: var(--ink);
+    padding: calc(var(--nav-height) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(2.5rem, 6vw, 5rem);
 }
 
-.glass-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+.page-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
 }
 
-.glass-card p {
-    color: var(--text-muted);
+.page-hero-copy {
+    position: relative;
+}
+
+.page-title {
+    font-size: clamp(2.9rem, 8vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+}
+
+.page-lead {
+    font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+    line-height: 1.5;
+    max-width: 32em;
+    margin: 1.25rem 0 0;
+}
+
+.page-lead + .flavour-btn {
+    margin-top: 2rem;
+}
+
+.page-section {
+    padding-top: clamp(4rem, 8vw, 7rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
 }
 
 /* Interactive Tooltips */
@@ -1029,35 +1056,13 @@ ul {
     color: var(--text-muted);
 }
 
-/* Animations */
-.fade-in-up {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.8s ease forwards;
-}
-
-.delay-1 {
-    animation-delay: 0.2s;
-}
-
-.delay-2 {
-    animation-delay: 0.4s;
-}
-
-@keyframes fadeInUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* Footer */
 footer {
     padding: 4rem 0 2rem;
     text-align: center;
     border-top: 1px solid var(--glass-border);
     color: var(--text-muted);
-    margin-top: 2rem;
+    background: var(--bg-dark);
 }
 
 .footer-brand {
@@ -1254,6 +1259,7 @@ footer {
 
     .nutrition-wrapper,
     .faq-layout,
+    .page-hero-inner,
     .shop-grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1288,10 +1294,5 @@ footer {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-    }
-
-    .fade-in-up {
-        opacity: 1;
-        transform: none;
     }
 }

@@ -33,174 +33,97 @@
     <!-- Core CSS -->
     <link rel="stylesheet" href="style.css">
     <style>
-        .careers-hero {
-            padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
-            text-align: center;
+        .jobs {
+            background: #fff;
+            padding: clamp(4rem, 8vw, 7rem) 0;
         }
 
-        .careers-hero h1 {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            margin-bottom: 1.5rem;
-        }
-
-        .careers-hero p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .values-grid {
+        .search-box {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+            gap: 0.75rem;
+            margin: 2rem 0 1rem;
         }
 
-        .job-listings {
-            max-width: 800px;
-            margin: 0 auto 4rem;
+        .search-input,
+        .location-select {
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            border: 1.5px solid #7f9a8e;
+            border-radius: 50px;
+            background: #fff;
+            color: #0c3324;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+
+        .search-input::placeholder {
+            color: #5f776c;
+        }
+
+        .search-input:focus,
+        .location-select:focus {
+            outline: 3px solid #34d399;
+            outline-offset: 0;
+            border-color: #0f766e;
         }
 
         .job-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 2rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 1.5rem;
-            transition: transform 0.3s ease, background-color 0.3s ease;
-        }
-
-        .job-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.08);
+            padding: 1.75rem 0;
+            border-bottom: 1px solid #b9cdc2;
         }
 
         .job-info h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .job-info p {
-            color: var(--text-muted);
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            line-height: 1.2;
         }
 
         .badge {
             display: inline-block;
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--accent-primary);
-            padding: 0.25rem 0.75rem;
+            background: #c9f26b;
+            padding: 0.2rem 0.75rem;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            margin-top: 0.5rem;
-            border: 1px solid rgba(52, 211, 153, 0.2);
+            margin-top: 0.6rem;
         }
 
-        .search-container {
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            padding: 0;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 1rem;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 0.75rem 1.25rem;
-            border-radius: 50px;
-            align-items: center;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-        }
-
-        .search-input {
-            flex: 2;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-main);
-            font-size: 1rem;
-            font-family: var(--font-body);
-            padding: 0.5rem;
-        }
-
-        .search-input::placeholder {
-            color: var(--text-muted);
-            opacity: 0.75;
-        }
-
-        .location-select {
-            flex: 1;
-            background: rgba(10, 14, 20, 0.6);
-            border: 1px solid var(--glass-border);
-            border-radius: 25px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-            font-family: var(--font-body);
-            padding: 0.6rem 1.2rem;
-            outline: none;
-            cursor: pointer;
-            transition: border-color 0.3s ease;
-        }
-
-        .location-select:focus {
-            border-color: var(--accent-primary);
-        }
-
-        .location-select option {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+        .job-card .flavour-btn {
+            flex: none;
         }
 
         .empty-state {
             display: none;
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            border: 1px dashed var(--glass-border);
-            border-radius: 12px;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
+            padding: 2rem 0;
         }
 
         .empty-state.visible {
             display: block;
         }
 
-        @media (max-width: 768px) {
+        .general-application {
+            font-size: 1.1rem;
+            margin-top: 2.5rem;
+        }
+
+        .general-application a {
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .search-box {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
             .job-card {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 1rem;
-            }
-
-            .job-card .btn-secondary,
-            .job-card .btn-primary {
-                width: 100%;
-                text-align: center;
-            }
-
-            .search-box {
-                flex-direction: column;
-                border-radius: 20px;
-                padding: 1.25rem;
-            }
-
-            .search-input {
-                width: 100%;
-                border-bottom: 1px solid var(--glass-border);
-                padding-bottom: 0.75rem;
-                margin-bottom: 0.25rem;
-            }
-
-            .location-select,
-            .search-box .btn-primary {
-                width: 100%;
             }
         }
     </style>
@@ -228,88 +151,87 @@
         </button>
     </nav>
 
-    <main id="main-content" class="container">
-        <!-- Hero -->
-        <section class="careers-hero fade-in-up">
-            <h1>Join the <span class="gradient-text">Flow</span></h1>
-            <p>We're building the future of functional hydration. We're looking for thinkers, creators, and doers who
-                believe in better.</p>
-        </section>
-
-        <!-- Values -->
-        <section class="values-grid">
-            <div class="glass-card">
-                <h3>Innovation First</h3>
-                <p>We don't follow trends. We set the standard for what healthy hydration should be.</p>
-            </div>
-            <div class="glass-card">
-                <h3>Transparency</h3>
-                <p>No hidden ingredients. No marketing fluff. Just pure, functional results.</p>
-            </div>
-            <div class="glass-card">
-                <h3>Balance</h3>
-                <p>We work hard, but we respect the flow. Wellness is at the core of our culture.</p>
+    <main id="main-content" class="page-light">
+        <section class="page-hero flavour-coconut">
+            <div class="container page-hero-copy">
+                <h1 class="page-title">Join the flow</h1>
+                <p class="page-lead">We're building the future of functional hydration. We're looking for thinkers,
+                    creators, and doers who believe in better.</p>
+                <a href="#jobs" class="flavour-btn">See open positions</a>
             </div>
         </section>
 
-        <!-- Search & Filter -->
-        <section class="search-container fade-in-up delay-1" aria-label="Filter open positions">
-            <form class="search-box" id="jobSearchForm" role="search">
-                <label for="jobSearchInput" class="sr-only">Search job title or keyword</label>
-                <input type="search" id="jobSearchInput" placeholder="Search job title or keyword..." class="search-input">
-                <label for="locationFilter" class="sr-only">Filter by location</label>
-                <select id="locationFilter" class="location-select">
+        <section class="container page-section">
+            <h2 class="home-title">What we value</h2>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <h3>Innovation first</h3>
+                    <p>We don't follow trends. We set the standard for what healthy hydration should be.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Transparency</h3>
+                    <p>No hidden ingredients. No marketing fluff. Just pure, functional results.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Balance</h3>
+                    <p>We work hard, but we respect the flow. Wellness is at the core of our culture.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="jobs" id="jobs">
+            <div class="container">
+                <h2 class="home-title">Open positions</h2>
+
+                <form class="search-box" id="jobSearchForm" role="search" aria-label="Filter open positions">
+                    <label for="jobSearchInput" class="sr-only">Search job title or keyword</label>
+                    <input type="search" id="jobSearchInput" placeholder="Search job title or keyword" class="search-input">
+                    <label for="locationFilter" class="sr-only">Filter by location</label>
+                    <select id="locationFilter" class="location-select">
                     <option value="">All Locations</option>
                     <option value="kochi">Kochi, Kerala</option>
                     <option value="thrissur">Thrissur, Kerala</option>
                     <option value="trivandrum">Trivandrum, Kerala</option>
                     <option value="calicut">Calicut, Kerala</option>
                     <option value="remote">Remote</option>
-                </select>
-                <button type="submit" class="btn-primary">Find Job</button>
-            </form>
-        </section>
+                    </select>
+                    <button type="submit" class="flavour-btn">Find Job</button>
+                </form>
 
-        <!-- Open Positions -->
-        <section class="job-listings fade-in-up delay-2">
-            <h2 class="section-title">Open <span class="gradient-text">Positions</span></h2>
-
-            <div class="job-card featured">
-                <div class="job-info">
-                    <h3>Sales Representative</h3>
-                    <p>Thrissur, Kerala &bullet; Sales &amp; Distribution</p>
-                    <span class="badge">Urgent Hiring</span>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Sales Representative</h3>
+                        <p>Thrissur, Kerala &bullet; Sales &amp; Distribution</p>
+                        <span class="badge">Urgent hiring</span>
+                    </div>
+                    <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Sales%20Rep%20-%20Thrissur"
+                        class="flavour-btn" aria-label="Apply for Sales Representative">Apply Now</a>
                 </div>
-                <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Sales%20Rep%20-%20Thrissur"
-                    class="btn-primary">Apply Now</a>
-            </div>
 
-            <div class="job-card">
-                <div class="job-info">
-                    <h3>Brand Ambassador</h3>
-                    <p>Technopark, Trivandrum &bullet; Marketing</p>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Brand Ambassador</h3>
+                        <p>Technopark, Trivandrum &bullet; Marketing</p>
+                    </div>
+                    <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Brand%20Ambassador"
+                        class="flavour-btn" aria-label="Apply for Brand Ambassador">Apply Now</a>
                 </div>
-                <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Brand%20Ambassador"
-                    class="btn-secondary">Apply Now</a>
-            </div>
 
-            <div class="job-card">
-                <div class="job-info">
-                    <h3>Operations Manager</h3>
-                    <p>Kakkanad, Kochi &bullet; Operations</p>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Operations Manager</h3>
+                        <p>Kakkanad, Kochi &bullet; Operations</p>
+                    </div>
+                    <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Operations%20Manager"
+                        class="flavour-btn" aria-label="Apply for Operations Manager">Apply Now</a>
                 </div>
-                <a href="mailto:bharatbeveragesflo@gmail.com?subject=Application%20for%20Operations%20Manager"
-                    class="btn-secondary">Apply Now</a>
-            </div>
 
-            <div id="noJobsMessage" class="empty-state" role="status" aria-live="polite">
-                <p>No open roles match your current search. Try clearing your filters or send us a general application below.</p>
-            </div>
+                <div id="noJobsMessage" class="empty-state" role="status" aria-live="polite">
+                    <p>No open roles match your current search. Try clearing your filters or send us a general application below.</p>
+                </div>
 
-            <div style="text-align: center; margin-top: 3rem;">
-                <p>Don't see your role? We're always looking for talent.</p>
-                <a href="mailto:bharatbeveragesflo@gmail.com?subject=General%20Application"
-                    style="color: var(--accent-primary); margin-top: 0.75rem; display: inline-block; text-decoration: underline;">Email us your resume &rarr;</a>
+                <p class="general-application">Don't see your role? We're always looking for talent.
+                    <a href="mailto:bharatbeveragesflo@gmail.com?subject=General%20Application">Email us your resume</a></p>
             </div>
         </section>
     </main>

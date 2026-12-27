@@ -33,251 +33,96 @@
     <!-- Core CSS -->
     <link rel="stylesheet" href="style.css">
     <style>
-        .science-bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.5;
-        }
-
         .science-hero {
-            padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
-            text-align: center;
-        }
-
-        .science-hero h1 {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            margin-bottom: 1.5rem;
-        }
-
-        .science-hero p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .step-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .step-row {
-            display: flex;
-            align-items: center;
-            gap: 4rem;
-            margin-bottom: 8rem;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .step-row.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .step-row:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .step-content {
-            flex: 1;
-        }
-
-        .step-number {
-            font-family: var(--font-heading);
-            font-size: 5rem;
-            font-weight: 700;
-            color: var(--accent-secondary);
-            opacity: 0.3;
-            line-height: 1;
-            margin-bottom: -1rem;
-            display: block;
-        }
-
-        .step-content h2 {
-            font-size: clamp(2rem, 4vw, 2.5rem);
-            margin-bottom: 1.5rem;
-        }
-
-        .step-content p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        .step-visual {
-            flex: 1;
-            height: 400px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        /* 1. Depletion: Shrinking Core */
-        .visual-depletion {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
-            border-radius: 50%;
-            animation: shrinkPulse 3s infinite ease-in-out;
-        }
-
-        .visual-depletion::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 200%;
-            height: 200%;
-            border: 2px solid rgba(56, 189, 248, 0.3);
-            border-radius: 50%;
-            animation: rippleOut 2s infinite linear;
-        }
-
-        @keyframes shrinkPulse {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(0.6); opacity: 0.4; }
-        }
-
-        @keyframes rippleOut {
-            0% { width: 100%; height: 100%; opacity: 0.5; }
-            100% { width: 250%; height: 250%; opacity: 0; }
-        }
-
-        /* 2. Gap: Water without Structure */
-        .visual-gap {
-            width: 160px;
-            height: 160px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
             position: relative;
             overflow: hidden;
-            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            background: radial-gradient(ellipse at 75% 100%, #12857b 0%, #0b4a48 45%, var(--bg-dark) 100%);
+            padding: calc(var(--nav-height) + clamp(4rem, 10vw, 8rem)) 0 clamp(4rem, 10vw, 8rem);
         }
 
-        .wave {
+        .science-bubbles {
             position: absolute;
-            top: 40%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: rgba(56, 189, 248, 0.4);
-            border-radius: 40%;
-            animation: waveRotate 6s infinite linear;
-            transform-origin: 50% 50%;
-        }
-
-        .wave::after {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            background: rgba(56, 189, 248, 0.6);
-            border-radius: 40%;
-            animation: waveRotate 8s infinite linear reverse;
         }
 
-        @keyframes waveRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .step {
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
         }
 
-        /* 3. Solution: Mineral Balance */
-        .visual-solution {
-            width: 120px;
-            height: 120px;
-            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 80%);
-            border-radius: 50%;
-            position: relative;
-            box-shadow: 0 0 30px var(--accent-secondary);
-            animation: glowPulse 3s infinite ease-in-out;
+        /* Colour builds up as hydration improves */
+        .step-1 { background: #f1fbf3; }
+        .step-2 { background: #cfeffc; }
+        .step-3 { background: #c9f26b; }
+
+        .step-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+            align-items: center;
+            gap: 2.5rem clamp(2rem, 6vw, 6rem);
         }
 
-        .orbital {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 220px;
-            height: 220px;
-            border: 1px solid rgba(163, 230, 53, 0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            animation: spin 8s infinite linear;
+        .step-flip figure {
+            order: -1;
         }
 
-        .orbital::before {
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: 50%;
-            width: 10px;
-            height: 10px;
-            background: #fff;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #fff;
+        .step-flip .step-inner {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
         }
 
-        .orbital-2 {
-            width: 180px;
-            height: 180px;
-            animation: spin 5s infinite linear reverse;
-            border-color: rgba(56, 189, 248, 0.3);
-        }
-
-        .orbital-2::before {
-            background: var(--accent-primary);
-            box-shadow: 0 0 10px var(--accent-primary);
-        }
-
-        @keyframes glowPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-        }
-
-        @keyframes spin {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        .cta-section {
+        .step figure {
             text-align: center;
-            padding: 6rem 2rem;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+        }
+
+        .drop {
+            width: min(320px, 78%);
+            height: auto;
+            display: block;
+            margin: 0 auto 1.25rem;
+        }
+
+        .mineral circle {
+            fill: #0c3324;
+        }
+
+        .mineral text {
+            fill: #e6fbae;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .step figcaption {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .science-cta {
+            --btn: #dcc5ff;
+            --btn-ink: #2a0b5a;
+            background: #3b1378;
+            color: #f4ecff;
+            padding: clamp(4rem, 8vw, 7rem) 0;
+        }
+
+        .science-cta .flavour-btn {
+            margin-top: 2rem;
         }
 
         @media (max-width: 768px) {
-            .step-row,
-            .step-row:nth-child(even) {
-                flex-direction: column;
-                gap: 2rem;
-                margin-bottom: 4rem;
+            .step-inner,
+            .step-flip .step-inner {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .step-visual {
-                height: 300px;
-                width: 100%;
+            .step-flip figure {
+                order: 0;
             }
-        }
 
-        @media (prefers-reduced-motion: reduce) {
-            .step-row {
-                opacity: 1;
-                transform: none;
+            .drop {
+                width: min(240px, 70%);
             }
         }
     </style>
@@ -285,7 +130,6 @@
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <canvas id="scienceCanvas" class="science-bg-canvas" aria-hidden="true"></canvas>
 
     <!-- Navigation -->
     <nav class="glass-nav" aria-label="Primary navigation">
@@ -306,64 +150,86 @@
         </button>
     </nav>
 
-    <main id="main-content" class="container">
-        <!-- Hero -->
-        <section class="science-hero fade-in-up">
-            <h1>How <span class="gradient-text">flo Works</span></h1>
-            <p>Simple biology. Smart hydration. Here is why you need more than just water.</p>
+    <main id="main-content" class="page-light">
+        <section class="science-hero">
+            <canvas id="bubbleCanvas" class="science-bubbles" aria-hidden="true"></canvas>
+            <div class="container page-hero-copy">
+                <h1 class="page-title">How flo works</h1>
+                <p class="page-lead">Simple biology. Smart hydration. Here is why you need more than just water.</p>
+            </div>
         </section>
 
-        <!-- 3 Steps -->
-        <div class="step-container">
-            <!-- Step 1 -->
-            <div class="step-row visible">
-                <div class="step-content">
-                    <span class="step-number">01</span>
-                    <h2>The Daily <span class="gradient-text">Depletion</span></h2>
-                    <p>Every day creates a deficit. Stress, work, sweat, and movement strip your body of essential
-                        fluids and minerals. You aren't just losing water; you're losing your spark.</p>
+        <section class="step step-1">
+            <div class="container step-inner">
+                <div class="step-copy">
+                    <h2 class="home-title">The daily depletion</h2>
+                    <p class="page-lead">Every day creates a deficit. Stress, work, sweat, and movement strip your body of essential fluids and minerals. You aren't just losing water; you're losing your spark.</p>
                 </div>
-                <div class="step-visual" aria-hidden="true">
-                    <div class="visual-depletion"></div>
-                </div>
+                <figure>
+                    <svg class="drop" viewBox="0 0 300 374" role="img" aria-label="A water drop that is one third full with a single mineral left">
+                        <clipPath id="drop1"><path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z"/></clipPath>
+                        <path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z" fill="#fff"/>
+                        <g clip-path="url(#drop1)">
+                            <path d="M0 268q37-16 75 0t75 0 75 0 75 0V374H0Z" fill="#8fd8f7"/>
+                            <g class="mineral" transform="translate(150 318)"><circle r="21"/><text text-anchor="middle" dy="6">K</text></g>
+                        </g>
+                        <path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z" fill="none" stroke="#0c3324" stroke-width="6"/>
+                        <path d="M68 252a82 82 0 0 0 38 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+                    </svg>
+                    <figcaption>Fluids and minerals run low</figcaption>
+                </figure>
             </div>
+        </section>
 
-            <!-- Step 2 -->
-            <div class="step-row">
-                <div class="step-content">
-                    <span class="step-number">02</span>
-                    <h2>The Water <span class="gradient-text">Gap</span></h2>
-                    <p>Water alone isn't enough. Without electrolytes, plain water can flush out the remaining minerals
-                        in your system, leaving you feeling bloated yet tired. It's hydration without retention.</p>
+        <section class="step step-2 step-flip">
+            <div class="container step-inner">
+                <div class="step-copy">
+                    <h2 class="home-title">The water gap</h2>
+                    <p class="page-lead">Water alone isn't enough. Without electrolytes, plain water can flush out the remaining minerals in your system, leaving you feeling bloated yet tired. It's hydration without retention.</p>
                 </div>
-                <div class="step-visual" aria-hidden="true">
-                    <div class="visual-gap">
-                        <div class="wave"></div>
-                    </div>
-                </div>
+                <figure>
+                    <svg class="drop" viewBox="0 0 300 374" role="img" aria-label="A full water drop that still has only a single mineral">
+                        <clipPath id="drop2"><path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z"/></clipPath>
+                        <path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z" fill="#fff"/>
+                        <g clip-path="url(#drop2)">
+                            <path d="M0 112q37-16 75 0t75 0 75 0 75 0V374H0Z" fill="#bfe9fb"/>
+                            <g class="mineral" transform="translate(150 318)"><circle r="21"/><text text-anchor="middle" dy="6">K</text></g>
+                        </g>
+                        <path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z" fill="none" stroke="#0c3324" stroke-width="6"/>
+                        <path d="M68 252a82 82 0 0 0 38 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+                    </svg>
+                    <figcaption>Fluids are back, minerals are not</figcaption>
+                </figure>
             </div>
+        </section>
 
-            <!-- Step 3 -->
-            <div class="step-row">
-                <div class="step-content">
-                    <span class="step-number">03</span>
-                    <h2>The flo <span class="gradient-text">Balance</span></h2>
-                    <p>flo restores order. Fortified with Potassium and Magnesium, it mimics your body's natural
-                        composition. It pulls hydration into your cells, recharging you without the sugar crash.</p>
+        <section class="step step-3">
+            <div class="container step-inner">
+                <div class="step-copy">
+                    <h2 class="home-title">The flo balance</h2>
+                    <p class="page-lead">flo restores order. Fortified with Potassium and Magnesium, it mimics your body's natural composition. It pulls hydration into your cells, recharging you without the sugar crash.</p>
                 </div>
-                <div class="step-visual" aria-hidden="true">
-                    <div class="visual-solution">
-                        <div class="orbital"></div>
-                        <div class="orbital orbital-2"></div>
-                    </div>
-                </div>
+                <figure>
+                    <svg class="drop" viewBox="0 0 300 374" role="img" aria-label="A full water drop with potassium and magnesium spread all through it">
+                        <clipPath id="drop3"><path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z"/></clipPath>
+                        <path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z" fill="#fff"/>
+                        <g clip-path="url(#drop3)">
+                            <path d="M0 112q37-16 75 0t75 0 75 0 75 0V374H0Z" fill="#5cc4ee"/>
+                            <g class="mineral" transform="translate(150 162)"><circle r="21"/><text text-anchor="middle" dy="6">K</text></g><g class="mineral" transform="translate(98 222)"><circle r="21"/><text text-anchor="middle" dy="6">Mg</text></g><g class="mineral" transform="translate(200 226)"><circle r="21"/><text text-anchor="middle" dy="6">K</text></g><g class="mineral" transform="translate(149 268)"><circle r="21"/><text text-anchor="middle" dy="6">K</text></g><g class="mineral" transform="translate(200 304)"><circle r="21"/><text text-anchor="middle" dy="6">Mg</text></g><g class="mineral" transform="translate(140 328)"><circle r="21"/><text text-anchor="middle" dy="6">K</text></g>
+                        </g>
+                        <path d="M150 12C108 84 32 152 32 244a118 118 0 0 0 236 0C268 152 192 84 150 12Z" fill="none" stroke="#0c3324" stroke-width="6"/>
+                        <path d="M68 252a82 82 0 0 0 38 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+                    </svg>
+                    <figcaption>Fluids and minerals together</figcaption>
+                </figure>
             </div>
-        </div>
+        </section>
 
-        <!-- CTA -->
-        <section class="cta-section">
-            <h2 style="margin-bottom: 1.5rem;">Ready to find your flow?</h2>
-            <a href="index.html#shop" class="btn-primary" style="font-size: 1.15rem; padding: 1rem 2.5rem;">Shop Now</a>
+        <section class="science-cta">
+            <div class="container">
+                <h2 class="home-title">Ready to find your flow?</h2>
+                <a href="flavors.html" class="flavour-btn">Choose your flavor</a>
+            </div>
         </section>
     </main>
 
@@ -407,145 +273,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Scroll reveal for science steps
-        const stepRows = document.querySelectorAll('.step-row');
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            stepRows.forEach(row => row.classList.add('visible'));
-        } else {
-            const stepObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        stepObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.2 });
-
-            stepRows.forEach(row => stepObserver.observe(row));
-        }
-
-        // Cellular Particle Background Engine
-        const canvas = document.getElementById('scienceCanvas');
-        if (canvas && !prefersReducedMotion) {
-            const ctx = canvas.getContext('2d');
-            // flo Brand Colors: Cyan, Lime Green, Violet, White
-            const colors = ['#38bdf8', '#a3e635', '#a855f7', '#ffffff'];
-            let particles = [];
-            let animId = null;
-
-            const mouse = {
-                x: null,
-                y: null,
-                radius: 120
-            };
-
-            window.addEventListener('mousemove', (event) => {
-                mouse.x = event.clientX;
-                mouse.y = event.clientY;
-            });
-
-            window.addEventListener('mouseout', () => {
-                mouse.x = null;
-                mouse.y = null;
-            });
-
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * window.innerWidth;
-                    this.y = Math.random() * window.innerHeight;
-                    this.size = Math.random() * 3 + 1;
-                    this.color = colors[Math.floor(Math.random() * colors.length)];
-                    this.baseVx = (Math.random() - 0.5) * 0.5;
-                    this.baseVy = Math.random() * -0.8 - 0.2;
-                    this.vx = this.baseVx;
-                    this.vy = this.baseVy;
-                }
-
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                    ctx.fillStyle = this.color;
-                    ctx.fill();
-                }
-
-                update() {
-                    if (mouse.x !== null && mouse.y !== null) {
-                        const dx = mouse.x - this.x;
-                        const dy = mouse.y - this.y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-
-                        if (distance > 0 && distance < mouse.radius) {
-                            const forceDirectionX = dx / distance;
-                            const forceDirectionY = dy / distance;
-                            const force = (mouse.radius - distance) / mouse.radius;
-                            const pushStrength = 4;
-                            this.vx -= forceDirectionX * force * pushStrength;
-                            this.vy -= forceDirectionY * force * pushStrength;
-                        }
-                    }
-
-                    this.vx += (this.baseVx - this.vx) * 0.05;
-                    this.vy += (this.baseVy - this.vy) * 0.05;
-                    this.x += this.vx;
-                    this.y += this.vy;
-
-                    if (this.x < -this.size) this.x = window.innerWidth + this.size;
-                    if (this.x > window.innerWidth + this.size) this.x = -this.size;
-                    if (this.y < -this.size) {
-                        this.y = window.innerHeight + this.size;
-                        this.x = Math.random() * window.innerWidth;
-                    }
-                    if (this.y > window.innerHeight + this.size * 2) this.y = -this.size;
-
-                    this.draw();
-                }
-            }
-
-            function syncParticleCount() {
-                const targetCount = window.innerWidth < 768 ? 55 : 110;
-                while (particles.length < targetCount) {
-                    particles.push(new Particle());
-                }
-                if (particles.length > targetCount) {
-                    particles.length = targetCount;
-                }
-            }
-
-            function resizeCanvas() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                canvas.width = window.innerWidth * dpr;
-                canvas.height = window.innerHeight * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                syncParticleCount();
-            }
-
-            window.addEventListener('resize', resizeCanvas);
-
-            function animateCanvas() {
-                if (document.hidden) {
-                    animId = null;
-                    return;
-                }
-                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-                for (let i = 0; i < particles.length; i++) {
-                    particles[i].update();
-                }
-                animId = requestAnimationFrame(animateCanvas);
-            }
-
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && !animId) {
-                    animId = requestAnimationFrame(animateCanvas);
-                }
-            });
-
-            resizeCanvas();
-            animId = requestAnimationFrame(animateCanvas);
-        }
-    </script>
 </body>
 
 </html>

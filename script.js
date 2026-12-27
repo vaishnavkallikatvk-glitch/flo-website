@@ -10,30 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Touch & keyboard flip support for Flavor cards
-    document.querySelectorAll('.flavor-card').forEach(card => {
-        if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-expanded', 'false');
-
-        const toggleFlip = (event) => {
-            if (event.target.closest('a, button')) return;
-            const isFlipped = card.classList.toggle('flipped');
-            card.setAttribute('aria-expanded', String(isFlipped));
-        };
-
-        card.addEventListener('click', toggleFlip);
-        card.addEventListener('keydown', (event) => {
-            if (event.target !== card) return;
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                toggleFlip(event);
-            } else if (event.key === 'Escape' && card.classList.contains('flipped')) {
-                card.classList.remove('flipped');
-                card.setAttribute('aria-expanded', 'false');
-            }
-        });
-    });
-
     // Touch & keyboard support for Nutrition Facts tooltips
     const tooltipItems = document.querySelectorAll('.tooltip-container');
     tooltipItems.forEach(item => {

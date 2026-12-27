@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="/style.css">
     <style>
         .not-found {
+            background: var(--ground);
+            color: var(--ink);
             min-height: calc(100vh - 220px);
             display: flex;
             flex-direction: column;
@@ -33,14 +35,13 @@
 
         .not-found-code {
             font-family: var(--font-heading);
-            font-size: clamp(4.5rem, 12vw, 8rem);
+            font-size: clamp(7rem, 22vw, 15rem);
             font-weight: 700;
             line-height: 1;
             margin-bottom: 1rem;
         }
 
         .not-found p {
-            color: var(--text-muted);
             max-width: 480px;
             margin-bottom: 2rem;
             font-size: 1.1rem;
@@ -50,7 +51,8 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1rem;
+            align-items: center;
+            gap: 1rem 1.75rem;
         }
     </style>
 </head>
@@ -77,13 +79,13 @@
         </button>
     </nav>
 
-    <main id="main-content" class="not-found">
-        <div class="not-found-code gradient-text">404</div>
-        <h1>Lost Your <span class="gradient-text">Flow?</span></h1>
+    <main id="main-content" class="not-found flavour-lime">
+        <div class="not-found-code">404</div>
+        <h1>Lost your flow?</h1>
         <p>The page you're looking for has moved or doesn't exist. Head back home or explore our flavors.</p>
         <div class="not-found-actions">
-            <a href="/index.html" class="btn-primary">Back to Home</a>
-            <a href="/flavors.html" class="btn-secondary">Explore Flavors</a>
+            <a href="/index.html" class="flavour-btn">Back to Home</a>
+            <a href="/flavors.html" class="flavour-link">Explore Flavors</a>
         </div>
     </main>
 

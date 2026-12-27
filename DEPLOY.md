@@ -46,7 +46,8 @@ Remove any conflicting `A` or `AAAA` parking records on `@`. After DNS propagate
 1. Create a free form at **Formspree** (`https://formspree.io`) or **Web3Forms** (`https://web3forms.com`) pointing to `bharatbeveragesflo@gmail.com`.
 2. Copy the form endpoint URL (e.g., `https://formspree.io/f/xxxxxxxx`).
 3. Paste it into `data-endpoint=""` on `<form id="partnerForm" data-endpoint="">` in `partner.html`.
-4. Commit and push. Submissions will email you directly with inline success/error messages on the page.
+4. Remove the `<p class="form-hint">` line under the buttons, which says the form opens an email draft.
+5. Commit and push. Submissions will email you directly with inline success/error messages on the page.
 
 ### B. External Store Links (`index.html` `#shop`)
 When your Amazon, Blinkit, Swiggy Instamart, or storefront listings go live:
