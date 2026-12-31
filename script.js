@@ -167,12 +167,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
     if (mobileToggle && navLinks) {
         const navItems = navLinks.querySelectorAll('a');
+        const behindMenu = document.querySelectorAll('.skip-link, main, footer');
 
         const setMenuOpen = (open) => {
             mobileToggle.classList.toggle('active', open);
             navLinks.classList.toggle('active', open);
             mobileToggle.setAttribute('aria-expanded', String(open));
             document.body.classList.toggle('nav-open', open);
+            behindMenu.forEach(el => { el.inert = open; }); // keep focus inside the open menu
         };
 
         mobileToggle.setAttribute('aria-expanded', 'false');
@@ -186,6 +188,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         navItems.forEach(item => {
             item.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        // The full menu replaces the button above 900px, so never leave the page locked
+        window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
+            if (event.matches) setMenuOpen(false);
         });
 
         document.addEventListener('keydown', (event) => {

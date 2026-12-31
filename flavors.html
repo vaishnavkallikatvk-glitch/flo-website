@@ -16,12 +16,15 @@
     <meta property="og:title" content="Our Flavors | flo">
     <meta property="og:description"
         content="Crisp Lime Mint (330ml), pure Tender Coconut, and botanical flo Elixir (500ml).">
-    <meta property="og:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta property="og:image" content="https://greatbharatbeverages.com/assets/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The three flo cans: Tender Coconut, Lime Mint and flo Elixir">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Our Flavors | flo">
     <meta name="twitter:description"
         content="Crisp Lime Mint (330ml), pure Tender Coconut, and botanical flo Elixir (500ml).">
-    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/share.jpg">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -90,12 +93,6 @@
 
         .pick:hover img {
             translate: 0 -10px;
-        }
-
-        /* Centre the can itself, not the can plus its lime slice */
-        .pick.flavour-lime img,
-        .spec-lime .spec-can {
-            transform: translateX(-16%);
         }
 
         .pick-name {
@@ -168,33 +165,8 @@
             margin-top: 1rem;
         }
 
-        .spec-facts {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.5rem 1.25rem;
-            margin: 2rem 0;
-        }
-
-        .spec-coconut .spec-facts {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .spec-facts div {
-            display: flex;
-            flex-direction: column-reverse;
-            justify-content: flex-end;
-        }
-
-        .spec-facts dd {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: clamp(2rem, 3.6vw, 2.75rem);
-            line-height: 1.1;
-        }
-
-        .spec-facts dt {
-            font-size: 0.95rem;
-            line-height: 1.3;
+        .spec-basics {
+            margin-bottom: 2rem;
         }
 
         .spec h3 {
@@ -231,13 +203,8 @@
         }
 
         @media (max-width: 480px) {
-            /* Small enough that the lime slice stays inside its panel */
             .pick img {
                 height: 47vw;
-            }
-
-            .spec-facts {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
     </style>
@@ -249,6 +216,10 @@
     <!-- Navigation -->
     <nav class="glass-nav" aria-label="Primary navigation">
         <div class="logo"><a href="index.html" class="wordmark"><span class="wordmark-flo">flo</span> <span class="wordmark-tagline">Your Daily Hydration</span></a></div>
+        <button type="button" class="mobile-toggle" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
         <ul class="nav-links" id="primary-nav">
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#benefits">Benefits</a></li>
@@ -257,12 +228,8 @@
             <li><a href="index.html#ingredients">Ingredients</a></li>
             <li><a href="story.html">Our Story</a></li>
             <li><a href="partner.html">Partner</a></li>
-            <li><a href="index.html#shop" class="btn-primary">Shop Now</a></li>
+            <li><a href="index.html#shop" class="btn-primary">Coming soon near you</a></li>
         </ul>
-        <button type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-controls="primary-nav" aria-expanded="false">
-            <span></span>
-            <span></span>
-        </button>
     </nav>
 
     <main id="main-content">
@@ -274,7 +241,7 @@
 
         <nav class="picker" aria-label="Choose a flavor">
                 <a href="#lime-mint" class="pick flavour-lime">
-                    <img src="assets/can-lime-mint.webp" alt="" width="379" height="766" decoding="sync">
+                    <img src="assets/can-lime-mint.webp" alt="" width="405" height="1160" decoding="sync">
                     <span class="pick-name">Lime Mint</span>
                     <span class="pick-note">Crisp and zesty</span>
                 </a>
@@ -295,22 +262,16 @@
                 <div class="spec-visual">
                     <img src="assets/lime-macro.png" alt="" class="spec-photo" width="640" height="640"
                         loading="lazy" decoding="async">
-                    <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can with a slice of lime" class="spec-can" width="379" height="766"
+                    <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can" class="spec-can" width="405" height="1160"
                         loading="lazy" decoding="async">
                 </div>
                 <div>
                     <h2 class="home-title" id="lime-mint-title">Lime Mint</h2>
                     <p class="spec-lead">Crisp, sharp and natural, with a cooling mint finish and added electrolytes.</p>
-                    <dl class="spec-facts">
-                        <div><dt>Can size</dt><dd>330ml</dd></div>
-                        <div><dt>Calories</dt><dd>0</dd></div>
-                        <div><dt>Sugars</dt><dd>0g</dd></div>
-                        <div><dt>Potassium</dt><dd>150mg</dd></div>
-                        <div><dt>Magnesium and calcium</dt><dd>50mg</dd></div>
-                    </dl>
+                    <p class="flavour-facts spec-basics">330ml can. Zero sugar. Caffeine-free.</p>
                     <h3>Ingredients</h3>
                     <p class="spec-ingredients">Filtered water, lime essence, mint extract, stevia, sodium, potassium, calcium, magnesium.</p>
-                    <a href="index.html#shop" class="flavour-btn">Order Lime Mint</a>
+                    <a href="index.html#shop" class="flavour-btn">Coming soon near you</a>
                 </div>
             </article>
             <article class="spec spec-coconut" id="tender-coconut" aria-labelledby="tender-coconut-title">
@@ -323,15 +284,10 @@
                 <div>
                     <h2 class="home-title" id="tender-coconut-title">Tender Coconut</h2>
                     <p class="spec-lead">All natural and gently sweet. Replenishes electrolytes with no artificial ingredients.</p>
-                    <dl class="spec-facts">
-                        <div><dt>Calories</dt><dd>0</dd></div>
-                        <div><dt>Sugars</dt><dd>0g</dd></div>
-                        <div><dt>Potassium</dt><dd>200mg</dd></div>
-                        <div><dt>Magnesium</dt><dd>50mg</dd></div>
-                    </dl>
+                    <p class="flavour-facts spec-basics">Zero sugar. Caffeine-free.</p>
                     <h3>Ingredients</h3>
                     <p class="spec-ingredients">Filtered water, tender coconut water concentrate, natural coconut extract, stevia, sea salt, potassium citrate.</p>
-                    <a href="index.html#shop" class="flavour-btn">Order Tender Coconut</a>
+                    <a href="index.html#shop" class="flavour-btn">Coming soon near you</a>
                 </div>
             </article>
             <article class="spec spec-elixir" id="elixir" aria-labelledby="elixir-title">
@@ -344,20 +300,13 @@
                 <div>
                     <h2 class="home-title" id="elixir-title">flo Elixir</h2>
                     <p class="spec-lead">Tender coconut, pineapple and butterfly pea flower in our biggest can. Best served chilled.</p>
-                    <dl class="spec-facts">
-                        <div><dt>Can size</dt><dd>500ml</dd></div>
-                        <div><dt>Sugars</dt><dd>0g</dd></div>
-                        <div><dt>Caffeine</dt><dd>0mg</dd></div>
-                        <div><dt>Potassium</dt><dd>200mg</dd></div>
-                        <div><dt>Magnesium</dt><dd>50mg</dd></div>
-                    </dl>
+                    <p class="flavour-facts spec-basics">500ml can. Zero sugar. Caffeine-free.</p>
                     <h3>Ingredients</h3>
                     <p class="spec-ingredients">Filtered water, tender coconut extract, pineapple extract, butterfly pea flower extract, stevia, electrolytes.</p>
-                    <a href="index.html#shop" class="flavour-btn">Order flo Elixir</a>
+                    <a href="index.html#shop" class="flavour-btn">Coming soon near you</a>
                 </div>
             </article>
-            <p class="spec-note">Nutrition values shown above are indicative. Final lab-verified nutrition panels, and
-                the final Tender Coconut can size, will be published upon commercial release.</p>
+            <p class="spec-note">Nutrition information and the Tender Coconut can size will be published before launch.</p>
         </div>
     </main>
 
@@ -369,21 +318,20 @@
                 <p>Function-first hydration for the modern flow state.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4>
+                <h2>Explore</h2>
                 <ul class="footer-links">
                     <li><a href="index.html#benefits">Benefits</a></li>
                     <li><a href="flavors.html">Flavors</a></li>
                     <li><a href="science.html">The Science</a></li>
                     <li><a href="index.html#ingredients">Ingredients</a></li>
-                    <li><a href="index.html#nutrition">Nutrition</a></li>
                     <li><a href="story.html">Our Story</a></li>
                     <li><a href="partner.html">Partner with Us</a></li>
                     <li><a href="careers.html">Careers</a></li>
-                    <li><a href="index.html#shop">Shop</a></li>
+                    <li><a href="index.html#shop">Availability</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Connect</h4>
+                <h2>Connect</h2>
                 <ul class="footer-links">
                     <li><a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></li>
                     <li><span class="footer-link-pending" aria-label="Instagram link coming soon">Instagram (Coming Soon)</span></li>

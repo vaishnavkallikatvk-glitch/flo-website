@@ -45,13 +45,16 @@ Remove any conflicting `A` or `AAAA` parking records on `@`. After DNS propagate
 `partner.html` already supports direct AJAX form submission with zero backend code:
 1. Create a free form at **Formspree** (`https://formspree.io`) or **Web3Forms** (`https://web3forms.com`) pointing to `bharatbeveragesflo@gmail.com`.
 2. Copy the form endpoint URL (e.g., `https://formspree.io/f/xxxxxxxx`).
-3. Paste it into `data-endpoint=""` on `<form id="partnerForm" data-endpoint="">` in `partner.html`.
+3. Paste it into `data-endpoint=""` on `<form id="partnerForm" ...>` in `partner.html`.
+   - **Formspree:** nothing else is needed.
+   - **Web3Forms:** the endpoint is always `https://api.web3forms.com/submit`, and you must also add your access key as the first line inside the form: `<input type="hidden" name="access_key" value="YOUR-ACCESS-KEY">`.
 4. Remove the `<p class="form-hint">` line under the buttons, which says the form opens an email draft.
 5. Commit and push. Submissions will email you directly with inline success/error messages on the page.
 
 ### B. External Store Links (`index.html` `#shop`)
 When your Amazon, Blinkit, Swiggy Instamart, or storefront listings go live:
-- Replace the `mailto:bharatbeveragesflo@gmail.com?...` `href` on the six **Order ...** buttons in `index.html` (three in the flavour sections, three inside `<section class="shop" id="shop">`) with the live product URLs (and update the subtitle above the cards).
+- The site currently says **Coming soon near you** instead of offering orders. Change that text on the menu button (all pages), the homepage hero and `#shop` section, and the three buttons in `flavors.html`.
+- Add the live product URLs to the three cards inside `<section class="shop" id="shop">` in `index.html`.
 
 ### C. Cookie-Free Analytics (Cloudflare Web Analytics)
 1. Go to Cloudflare Dashboard → **Web Analytics** → **Add a site** → `greatbharatbeverages.com`.
@@ -60,7 +63,6 @@ When your Amazon, Blinkit, Swiggy Instamart, or storefront listings go live:
 
 ### D. Post-Launch Content Swaps
 - **Social Links:** Replace `<span class="footer-link-pending">Instagram (Coming Soon)</span>` and `Facebook (Coming Soon)` across the HTML files (including `404.html`) once your handles are live.
-- **Lime Mint Packaging Photo:** Replace `assets/flo-lime-mint.jpg` and its transparent cut-out `assets/can-lime-mint.webp` (used across the homepage) when your designer delivers the corrected artwork (fixing `"RELINISH"` → `"REPLENISH"`).
-- **Nutrition Facts & Tender Coconut Size:** Update the indicative values in `index.html` (`#nutrition`) and `flavors.html` with final lab-verified panels, and add Tender Coconut's `ml` size.
+- **Nutrition Facts & Tender Coconut Size:** Nutrient figures are hidden until final. Once the lab-verified values arrive, add them to `index.html` and `flavors.html` (the old homepage panel is in git at commit `a11915d`; its styles are still in `style.css`), and add Tender Coconut's `ml` size.
 - **Customer Reviews:** When you have verified customer quotes, re-add the `.reviews` section in `index.html` (its CSS styles are already preserved in `style.css`).
 - **Search Console:** Submit `https://greatbharatbeverages.com/sitemap.xml` in Google Search Console after HTTPS is active.

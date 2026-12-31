@@ -16,12 +16,15 @@
     <meta property="og:title" content="Partner With Us | flo">
     <meta property="og:description"
         content="Bring functional hydration to your gym, cafe, or retail store.">
-    <meta property="og:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta property="og:image" content="https://greatbharatbeverages.com/assets/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The three flo cans: Tender Coconut, Lime Mint and flo Elixir">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Partner With Us | flo">
     <meta name="twitter:description"
         content="Bring functional hydration to your gym, cafe, or retail store.">
-    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/flo-lime-mint.jpg">
+    <meta name="twitter:image" content="https://greatbharatbeverages.com/assets/share.jpg">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -119,6 +122,11 @@
             margin-top: 1.75rem;
         }
 
+        .form-actions button:disabled {
+            opacity: 0.6;
+            cursor: progress;
+        }
+
         .form-hint {
             font-size: 0.9rem;
             margin-top: 1rem;
@@ -155,6 +163,10 @@
     <!-- Navigation -->
     <nav class="glass-nav" aria-label="Primary navigation">
         <div class="logo"><a href="index.html" class="wordmark"><span class="wordmark-flo">flo</span> <span class="wordmark-tagline">Your Daily Hydration</span></a></div>
+        <button type="button" class="mobile-toggle" aria-label="Menu" aria-controls="primary-nav" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
         <ul class="nav-links" id="primary-nav">
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#benefits">Benefits</a></li>
@@ -163,12 +175,8 @@
             <li><a href="index.html#ingredients">Ingredients</a></li>
             <li><a href="story.html">Our Story</a></li>
             <li><a href="partner.html" class="active">Partner</a></li>
-            <li><a href="index.html#shop" class="btn-primary">Shop Now</a></li>
+            <li><a href="index.html#shop" class="btn-primary">Coming soon near you</a></li>
         </ul>
-        <button type="button" class="mobile-toggle" aria-label="Toggle Menu" aria-controls="primary-nav" aria-expanded="false">
-            <span></span>
-            <span></span>
-        </button>
     </nav>
 
     <main id="main-content" class="page-light">
@@ -185,8 +193,8 @@
                         width="190" height="488" decoding="sync">
                     <img src="assets/can-elixir.webp" alt="flo Elixir 500ml can" class="hero-can hero-can-elixir"
                         width="297" height="807" decoding="sync">
-                    <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can with a slice of lime"
-                        class="hero-can hero-can-lime" width="379" height="766" decoding="sync">
+                    <img src="assets/can-lime-mint.webp" alt="flo Lime Mint 330ml can"
+                        class="hero-can hero-can-lime" width="405" height="1160" decoding="sync">
                 </div>
             </div>
         </section>
@@ -196,8 +204,8 @@
             <div class="benefits-grid">
                 <div class="benefit">
                     <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h48M14 54V38M28 54V30M42 54V20"/><path d="M12 24 26 14l10 5L54 7M44 7h10v10"/></svg>
-                    <h3>High demand</h3>
-                    <p>Fast-growing functional hydration market.</p>
+                    <h3>Grow your range</h3>
+                    <p>Three zero-sugar, caffeine-free flavors to add to your shelves.</p>
                 </div>
                 <div class="benefit">
                     <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44v30H32L20 55V44H10Z"/><path d="M20 25h24M20 33h15"/></svg>
@@ -220,7 +228,7 @@
                     <p class="page-lead">Tell us about your business and we'll take it from there.</p>
                     <p>Prefer email? Write to <a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></p>
                 </div>
-                <form class="form-container" id="partnerForm" data-endpoint="">
+                <form class="form-container" id="partnerForm" data-endpoint="" novalidate>
                 <div class="form-group">
                     <label for="businessName">Business Name</label>
                     <input type="text" id="businessName" name="businessName" class="form-input" required
@@ -286,21 +294,20 @@
                 <p>Function-first hydration for the modern flow state.</p>
             </div>
             <div class="footer-col">
-                <h4>Explore</h4>
+                <h2>Explore</h2>
                 <ul class="footer-links">
                     <li><a href="index.html#benefits">Benefits</a></li>
                     <li><a href="flavors.html">Flavors</a></li>
                     <li><a href="science.html">The Science</a></li>
                     <li><a href="index.html#ingredients">Ingredients</a></li>
-                    <li><a href="index.html#nutrition">Nutrition</a></li>
                     <li><a href="story.html">Our Story</a></li>
                     <li><a href="partner.html">Partner with Us</a></li>
                     <li><a href="careers.html">Careers</a></li>
-                    <li><a href="index.html#shop">Shop</a></li>
+                    <li><a href="index.html#shop">Availability</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Connect</h4>
+                <h2>Connect</h2>
                 <ul class="footer-links">
                     <li><a href="mailto:bharatbeveragesflo@gmail.com">bharatbeveragesflo@gmail.com</a></li>
                     <li><span class="footer-link-pending" aria-label="Instagram link coming soon">Instagram (Coming Soon)</span></li>
@@ -331,6 +338,31 @@
                 statusEl.classList.add('visible');
             };
 
+            const submitBtn = form.querySelector('[type="submit"]');
+            const phoneInput = document.getElementById('phone');
+            const requiredText = form.querySelectorAll('input[required]');
+            let sending = false;
+
+            // 10-digit Indian numbers (with or without 0 / +91), or a full international number
+            const isPhone = (value) => {
+                if (!/^\+?[\d\s().-]+$/.test(value)) return false;
+                const digits = value.replace(/\D/g, '');
+                if (value.startsWith('+') && !digits.startsWith('91')) return /^[1-9]\d{7,14}$/.test(digits);
+                return /^(91|0)?[1-9]\d{9}$/.test(digits);
+            };
+
+            const isValid = () => {
+                requiredText.forEach(input => {
+                    const value = input.value.trim();
+                    let problem = '';
+                    if (input.value && !value) problem = 'Please fill in this field.';
+                    else if (input === phoneInput && value && !isPhone(value)) problem = 'Please enter a valid phone number, for example +91 98765 43210.';
+                    input.setCustomValidity(problem);
+                });
+                return form.reportValidity();
+            };
+            requiredText.forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
+
             const buildInquiryBody = () => {
                 const data = new FormData(form);
                 return [
@@ -346,10 +378,14 @@
             if (form) {
                 form.addEventListener('submit', async (event) => {
                     event.preventDefault();
-                    if (!form.reportValidity()) return;
+                    if (sending) return;
+                    if (!isValid()) return;
 
                     const endpoint = (form.dataset.endpoint || '').trim();
                     if (endpoint) {
+                        sending = true;
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Sending...';
                         try {
                             const response = await fetch(endpoint, {
                                 method: 'POST',
@@ -361,6 +397,10 @@
                             showStatus('Thanks! Your partner inquiry has been received. Our team will reach out shortly.');
                         } catch {
                             showStatus(`Unable to send right now. Please email ${recipient} directly or use "Copy Details to Clipboard".`, true);
+                        } finally {
+                            sending = false;
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Send Inquiry';
                         }
                         return;
                     }
@@ -369,13 +409,13 @@
                     const subject = encodeURIComponent(`flo Partner Inquiry - ${business}`);
                     const body = encodeURIComponent(buildInquiryBody());
                     window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-                    showStatus('Your email draft is ready. If your email app did not open, click "Copy Details to Clipboard" and email bharatbeveragesflo@gmail.com.');
+                    showStatus('Not sent yet. Your email app should open with a draft: press send there to reach us. If nothing opened, click "Copy Details to Clipboard" and email bharatbeveragesflo@gmail.com.');
                 });
             }
 
             if (copyBtn && form) {
                 copyBtn.addEventListener('click', async () => {
-                    if (!form.reportValidity()) return;
+                    if (!isValid()) return;
                     const text = buildInquiryBody();
                     try {
                         await navigator.clipboard.writeText(text);

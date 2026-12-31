@@ -177,8 +177,9 @@ ul {
     border: none;
     cursor: pointer;
     position: relative;
-    width: 30px;
-    height: 24px;
+    width: 44px;
+    height: 44px;
+    margin-right: -7px;
     z-index: 1010;
     padding: 0;
 }
@@ -187,30 +188,30 @@ ul {
     display: block;
     position: absolute;
     height: 2px;
-    width: 100%;
+    width: 30px;
     background: var(--text-main);
     border-radius: 2px;
     opacity: 1;
-    left: 0;
+    left: 7px;
     transform: rotate(0deg);
     transition: all 0.3s cubic-bezier(0.77, 0.2, 0.05, 1);
 }
 
 .mobile-toggle span:nth-child(1) {
-    top: 6px;
-}
-
-.mobile-toggle span:nth-child(2) {
     top: 16px;
 }
 
+.mobile-toggle span:nth-child(2) {
+    top: 26px;
+}
+
 .mobile-toggle.active span:nth-child(1) {
-    top: 11px;
+    top: 21px;
     transform: rotate(45deg);
 }
 
 .mobile-toggle.active span:nth-child(2) {
-    top: 11px;
+    top: 21px;
     transform: rotate(-45deg);
 }
 
@@ -342,7 +343,7 @@ ul {
     width: auto;
 }
 
-.hero-can-lime { height: 92%; left: 20%; bottom: 0; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
+.hero-can-lime { height: 92%; left: 33%; bottom: 0; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
 .hero-can-coconut { height: 77%; left: 7%; bottom: 8%; }
 .hero-can-elixir { height: 95%; left: 61%; bottom: 6%; }
 
@@ -397,11 +398,6 @@ ul {
 
 .flavour-coconut .flavour-can {
     height: clamp(350px, 42vw, 520px);
-}
-
-/* The lime slice sits left of the can, so nudge the can back to the middle */
-.flavour-lime .flavour-can {
-    transform: translateX(-16%);
 }
 
 .flavour-copy h2 {
@@ -920,11 +916,6 @@ ul {
     filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.25));
 }
 
-/* Centre the can itself, not the can plus its lime slice */
-.shop-card.flavour-lime .shop-can {
-    transform: translateX(-16%);
-}
-
 .shop-card h3 {
     font-size: 2rem;
     line-height: 1.15;
@@ -953,6 +944,7 @@ ul {
     font-size: 1.05rem;
 }
 
+.shop-subtitle a,
 .shop-wholesale-note a {
     font-weight: 600;
     text-decoration: underline;
@@ -1085,16 +1077,20 @@ footer {
     min-width: 200px;
 }
 
-.footer-col h4 {
+.footer-col h2 {
+    font-size: 1rem;
     margin-bottom: 1.5rem;
     color: var(--text-main);
 }
 
 .footer-links li {
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.2rem;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-link-pending {
+    display: inline-block;
+    padding: 0.3rem 0;
     color: var(--text-muted);
 }
 
@@ -1103,8 +1099,6 @@ footer {
 }
 
 .footer-link-pending {
-    color: var(--text-muted);
-    opacity: 0.65;
     cursor: default;
 }
 
@@ -1120,6 +1114,11 @@ footer {
     border-top: 1px solid var(--glass-border);
     color: var(--text-muted);
     font-size: 0.9rem;
+}
+
+.footer-bottom a {
+    display: inline-block;
+    padding: 0.4rem 0.25rem;
 }
 
 .footer-bottom a:hover {
@@ -1146,8 +1145,8 @@ footer {
     }
 }
 
-/* Compact menu so every item stays on one line on small tablets */
-@media (min-width: 901px) and (max-width: 1024px) {
+/* Compact menu so every item stays on one line on tablets and small laptops */
+@media (min-width: 901px) and (max-width: 1240px) {
     .nav-links {
         gap: 1rem;
         font-size: 0.875rem;
