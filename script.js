@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Rising bubbles behind the hero cans (paused off-screen, in hidden tabs and with reduced motion)
+    // Rising bubbles behind the hero text (paused off-screen, in hidden tabs and with reduced motion)
     const canvas = document.getElementById('bubbleCanvas');
     if (canvas && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
